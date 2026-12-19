@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf8ee">
+<title>오늘도 캠핑 · 게임 계정 삭제 요청</title>
+<meta name="description" content="오늘도 캠핑의 게임 계정과 클라우드 기록 삭제를 앱이나 이메일로 요청하는 방법">
+<link rel="canonical" href="https://everpinej.com/campday/delete-account/">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#163f3b;--pine:#075a50;--line:#d9e5da;--gold:#ffcf69}
+body{margin:0;background:#faf8ee;color:var(--ink);font:1.02rem/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:49rem;margin:auto;padding:0 clamp(1rem,4vw,2rem)}
+a{color:var(--pine);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover,summary:hover{color:#9c411b}
+:focus-visible{outline:3px solid #a44219;outline-offset:4px}
+nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1.1rem;padding-block:1.3rem;font-size:.92rem}
+.brand{font-size:1.13rem;font-weight:850;letter-spacing:-.04em;text-decoration:none}
+.brand::before{content:"";display:inline-block;width:.72em;height:.72em;margin-right:.45em;background:#ef883f;border-radius:75% 12% 75% 45%;transform:rotate(-20deg)}
+header{display:flex;align-items:center;justify-content:space-between;gap:.9rem;position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.2rem,5vw,2.2rem);border-radius:1.6rem;background:linear-gradient(120deg,#063d3d,#126760);color:#fffdf1}
+header::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:#fffcdf12;clip-path:polygon(0 60%,25% 95%,63% 23%,72% 45%,90% 0,100% 24%,100% 100%,0 100%);z-index:-1}
+.badge{flex:none;width:clamp(4.2rem,21vw,8.2rem);height:auto;border-radius:26%;box-shadow:0 5px 18px #002c2f44}
+h1,h2,p,ol,ul,dl,dd{margin:0}
+h1,h2{letter-spacing:-.045em;line-height:1.35}
+h1{font-size:clamp(1.52rem,5.7vw,2.25rem);margin:.25em 0}
+.eyebrow{font-weight:750;font-size:.94rem;color:#ffdb8b}
+.sub{font-size:.94rem;color:#ecf6ea}
+section{margin-top:1rem;padding:clamp(1.1rem,4.5vw,1.8rem);border:1px solid var(--line);border-radius:1.35rem;background:#fffefa}
+section> * + *,details> * + *,dd+dt{margin-top:.83rem}
+h2{font-size:1.29rem}
+ol,ul{padding-left:1.4rem}
+li+li{margin-top:.42rem}
+li::marker,dt{color:var(--pine);font-weight:760}
+dt{margin-bottom:.1em}
+summary{cursor:pointer;padding:.86rem 0;color:var(--pine);font-weight:730}
+details{border-top:1px solid var(--line)}
+details+details,summary+*{margin-top:0}
+details[open]{padding-bottom:1rem}
+details:last-child{padding-bottom:0}
+.action{display:inline-block;border-radius:.84rem;padding:.6rem 1rem;background:var(--gold);color:#173934;font-weight:750;text-decoration:none}
+.contact{background:#e4f2e5}
+footer{padding-bottom:2.7rem;color:#47625b}
+@media(max-width:25rem){.badge{width:3.8rem}header{gap:.4rem}.sub{font-size:.88rem}}
+@media(max-width:21rem){.badge{display:none}}
+@media print{body{background:white}nav,.badge{display:none}header,.sub,.eyebrow{background:none;color:black}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="오늘도 캠핑 안내">
+  <a class="brand" href="../">오늘도 캠핑</a>
+  <a href="../">고객지원</a>
+</nav>
+<main>
+<header>
+  <div>
+    <p class="eyebrow">오늘도 캠핑</p>
+    <h1>게임 계정 삭제 요청</h1>
+    <p class="sub">오늘도 캠핑 · 1.1.0부터 선택 로그인 지원</p>
+  </div>
+  <svg class="badge" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#074758"/><stop offset=".41" stop-color="#0c9297"/><stop offset=".71" stop-color="#8ee7b6"/><stop offset="1" stop-color="#168985"/></linearGradient>
+    <radialGradient id="horizon" cx=".80" cy=".61" r=".56"><stop stop-color="#ffe497"/><stop offset=".75" stop-color="#afe5bb" stop-opacity="0"/></radialGradient>
+    <linearGradient id="tent" x1=".4" x2=".74" y2="1"><stop stop-color="#ffcb59"/><stop offset=".53" stop-color="#ff9735"/><stop offset="1" stop-color="#ed5428"/></linearGradient>
+    <linearGradient id="tentfront" x2=".2" y2=".86"><stop stop-color="#fffebb"/><stop offset="1" stop-color="#ffbb3a"/></linearGradient>
+    <radialGradient id="fur" cx=".34" cy=".32" r=".71"><stop stop-color="#f3b76d"/><stop offset=".59" stop-color="#db8543"/><stop offset=".86" stop-color="#a9522f"/><stop offset="1" stop-color="#78382d"/></radialGradient>
+    <radialGradient id="ivory" cx=".5" cy=".35" r=".66"><stop stop-color="#fffdf1"/><stop offset=".55" stop-color="#fff1cd"/><stop offset="1" stop-color="#e5a062"/></radialGradient>
+    <radialGradient id="pink" cx=".3" cy=".78" r=".7"><stop stop-color="#ffbd7d"/><stop offset=".68" stop-color="#e88258"/><stop offset="1" stop-color="#8d3b2b"/></radialGradient>
+    <linearGradient id="mask" x2=".2" y2=".9"><stop stop-color="#2d2026"/><stop offset=".57" stop-color="#463030"/><stop offset="1" stop-color="#764434"/></linearGradient>
+    <radialGradient id="onyx" cx=".25" cy=".1" r=".85"><stop stop-color="#77545b"/><stop offset=".44" stop-color="#33242e"/><stop offset=".85" stop-color="#1b141f"/><stop offset="1" stop-color="#3c2226"/></radialGradient>
+    <radialGradient id="gold" cx=".32" cy=".27" r=".83"><stop stop-color="#fffa80"/><stop offset=".48" stop-color="#ffcc2a"/><stop offset=".89" stop-color="#e97711"/><stop offset="1" stop-color="#bf471c"/></radialGradient>
+    <radialGradient id="olive" cx=".26" cy=".10" r=".92"><stop stop-color="#f2e67c"/><stop offset=".57" stop-color="#a6ac50"/><stop offset=".85" stop-color="#67753b"/><stop offset="1" stop-color="#3d532d"/></radialGradient>
+    <linearGradient id="oliveband" x2="0" y2="1"><stop stop-color="#d8d86d"/><stop offset=".65" stop-color="#9eaf4c"/><stop offset="1" stop-color="#506a30"/></linearGradient>
+    <radialGradient id="shirt" cx=".29" cy=".3" r=".79"><stop stop-color="#42c6a2"/><stop offset=".48" stop-color="#158b75"/><stop offset="1" stop-color="#054548"/></radialGradient>
+    <linearGradient id="belt" x2=".82" y2=".15"><stop stop-color="#9b4728"/><stop offset=".39" stop-color="#cf7344"/><stop offset=".94" stop-color="#773927"/></linearGradient>
+    <g id="pine"><path fill="#085056" d="M0 0 L67 -7 112 -30 74 -99 98 -95 57 -173 78 -168 35 -245 54 -245 0 -366 -56 -243 -36 -248 -79 -165 -56 -172 -100 -91 -72 -98 -119 -20Z"/></g>
+    <path id="star" d="M0 -43 Q5 -6 35 0 Q5 6 0 43 Q-5 6 -35 0 Q-5 -6 0 -43" fill="#fff7b7"/>
+    <g id="ear">
+      <ellipse cx="146" cy="311" rx="106" ry="116" fill="#713825"/>
+      <path d="M45 305 A101 111 0 1 0 247 305 A101 111 0 1 0 45 305Z" fill="url(#fur)"/>
+      <path d="M72 305 A75 84 0 1 0 222 305 A75 84 0 1 0 72 305Z" fill="url(#ivory)"/>
+      <path d="M88 318 A60 68 0 1 0 208 318 A60 68 0 1 0 88 318Z" fill="url(#pink)"/>
+    </g>
+    <g id="eye">
+      <path d="M358 590 C348 502 267 465 180 510 Q98 551 84 625 Q117 615 147 637 C235 729 333 671 358 590Z" fill="url(#mask)"/>
+      <ellipse cx="255" cy="584" rx="39" ry="47" fill="#96563a"/>
+      <path d="M218 580 A37 46 0 1 0 292 580 A37 46 0 1 0 218 580Z" fill="url(#onyx)"/>
+      <ellipse cx="244" cy="560" rx="12" ry="13" fill="#fffefa"/>
+      <circle cx="268" cy="598" r="6" fill="#fedca4"/>
+      <path d="M239 456 Q260 427 293 441" fill="none" stroke="#fff0ca" stroke-width="21" stroke-linecap="round"/>
+      <ellipse cx="165" cy="671" rx="40" ry="22" fill="#fc826e" transform="rotate(8 165 671)"/>
+      <ellipse cx="154" cy="664" rx="11" ry="5" fill="#ffc497"/>
+    </g>
+  </defs>
+  <rect x="-300" y="-300" width="1624" height="1624" fill="url(#sky)"/>
+  <rect x="0" y="0" width="1024" height="1024" fill="url(#horizon)" />
+  <use href="#star" transform="translate(751 136) scale(.91)"/>
+  <use href="#star" transform="translate(168 127) scale(.58)"/>
+  <use href="#star" transform="translate(862 256) scale(.63)"/>
+  <circle cx="282" cy="71" r="9" fill="#f8ffd0"/><circle cx="933" cy="139" r="8" fill="#fffaba"/><circle cx="901" cy="313" r="6" fill="#fffaba"/>
+  <path d="M-330 611 Q276 489 610 541 Q945 393 1410 463 L1410 1300 H-330Z" fill="#278276"/>
+  <use href="#pine" transform="translate(946 577) scale(.75)" opacity=".73"/>
+  <use href="#pine" transform="translate(1040 595) scale(.96)"/>
+  <use href="#pine" transform="translate(60 607) scale(1.04)"/>
+  <path d="M-330 936 Q369 685 1350 670 V1400 H-330Z" fill="#073f4a"/>
+  <!-- 배경의 주황 텐트 -->
+  <g transform="translate(853 438) rotate(-3) scale(.92 1)">
+    <path d="M-266 411L-174 76 6 -5 241 385 90 416Z" fill="#a1341d"/>
+    <path d="M-302 381L-176 37 -6 -3 230 370 98 402Z" fill="url(#tent)"/>
+    <path d="M-197 365 L-1 -2 231 376Z" fill="#ff9143"/>
+    <path d="M-153 365L8 89 162 365Z" fill="url(#tentfront)"/>
+    <path d="M-141 366L8 92 147 366Z" fill="#e4511c"/>
+    <path d="M8 93 Q6 212 84 274 L117 366 -106 366 Q-68 259 -59 257 Q-9 227 8 93Z" fill="url(#tentfront)"/>
+    <path d="M8 112 L27 208" stroke="#ad4221" stroke-width="4" fill="none"/>
+    <ellipse cx="27" cy="231" rx="23" ry="29" fill="#fffce0"/>
+    <path d="M-39 -42L208 363 M22 -37L-152 353" stroke="#fddb77" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <path d="M-30 -18 L17 1" stroke="#6c462c" stroke-width="20" stroke-linecap="round"/>
+    <path d="M-7 2 Q157 101 256 -3" fill="none" stroke="#553126" stroke-width="6" />
+    <path d="M63 34 L63 52 M129 49 L129 68 M198 38 L198 54" fill="none" stroke="#553126" stroke-width="7" />
+    <circle cx="63" cy="59" r="13" fill="#fff49d"/><circle cx="129" cy="76" r="12" fill="#ffdc74"/><circle cx="198" cy="62" r="11" fill="#ffec8f"/>
+  </g>
+  <g transform="translate(34 5) rotate(-6 420 550)">
+    <!-- 몸통과 스카프 -->
+    <path d="M116 1450 Q60 811 238 744 C310 669 537 711 612 762 Q784 883 717 1450Z" fill="url(#shirt)"/>
+    <path d="M158 1345 Q171 857 254 777 M635 1344 Q652 888 556 777" fill="none" stroke="#58382a" stroke-width="58"/>
+    <path d="M162 1345 Q175 855 255 777 M638 1344 Q657 885 556 777" fill="none" stroke="#de7a3b" stroke-width="36"/>
+    <path d="M183 761 Q160 842 358 903 L420 976 Q479 950 479 897 Q623 835 621 761Z" fill="#6e3e23"/>
+    <path d="M163 762 Q170 862 379 909 L414 942 Q453 939 464 900 Q638 853 631 747Z" fill="url(#gold)"/>
+    <path d="M381 878 Q370 918 303 968 Q388 1020 427 909 Q460 1004 527 956 L468 872Z" fill="url(#gold)"/>
+    <path d="M362 879 A56 45 0 1 0 474 879 A56 45 0 1 0 362 879Z" fill="url(#gold)"/>
+    <ellipse cx="408" cy="852" rx="21" ry="6" fill="#fff99c"/>
+    <!-- 귀, 얼굴, 눈 -->
+    <use href="#ear"/><use href="#ear" transform="translate(830 0) scale(-1 1)"/>
+    <path d="M415 243 C619 230 759 335 785 512 L817 607 789 604 Q804 669 808 681 Q771 678 761 672 C677 873 165 877 70 672 L22 682 Q32 650 38 606 L15 607 L40 524 C74 341 206 238 415 243Z" fill="#6f332a"/>
+    <path d="M415 246 C615 224 754 333 780 512 L807 598 780 596 Q794 660 798 669 Q771 665 756 662 C672 860 169 861 74 662 L32 670 Q44 635 47 597 L25 598 L48 523 C76 343 201 236 415 246Z" fill="url(#fur)"/>
+    <path d="M43 610 Q67 549 139 537 Q212 508 303 581 Q385 625 415 615 Q448 625 527 581 Q612 510 692 537 Q750 552 784 610 L798 669 Q771 665 756 662 C672 860 169 861 74 662 L32 670Z" fill="url(#ivory)"/>
+    <use href="#eye"/><use href="#eye" transform="translate(830 0) scale(-1 1)"/>
+    <path d="M288 681 A127 92 0 1 0 542 681 A127 92 0 1 0 288 681Z" fill="url(#ivory)"/>
+    <path d="M366 680 C380 731 390 753 418 751 Q454 749 466 679Z" fill="#4e2826"/>
+    <path d="M391 725 Q414 704 443 724 Q431 748 416 747 Q400 746 391 725Z" fill="#ff8970"/>
+    <path d="M333 666 Q376 703 415 660 Q454 705 498 666" stroke="#412229" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <path d="M352 618 C354 580 475 573 478 619 Q477 648 416 672 Q362 654 352 618Z" fill="url(#onyx)"/>
+    <ellipse cx="393" cy="604" rx="24" ry="9" fill="#b89a94" transform="rotate(-8 393 604)"/>
+    <!-- 탐험모와 소나무 단추 -->
+    <ellipse cx="416" cy="354" rx="325" ry="61" fill="#62311e" opacity=".47"/>
+    <path d="M78 323 Q71 294 196 257 Q409 201 653 257 Q802 298 738 340 Q598 425 180 370 Q76 356 78 323Z" fill="#48502a"/>
+    <path d="M73 308 Q92 259 262 251 Q525 209 683 266 Q814 305 712 342 Q551 395 178 352 Q75 344 73 308Z" fill="url(#oliveband)"/>
+    <path d="M198 271 L218 152 C241 59 366 61 415 84 C512 46 607 95 615 162 L638 281 Q432 339 198 271Z" fill="url(#olive)"/>
+    <path d="M205 211 Q378 260 624 209 L636 274 Q455 337 197 271Z" fill="url(#belt)"/>
+    <path d="M224 174 Q255 66 388 104 Q275 100 242 173Z" fill="#fffcb7" opacity=".68"/>
+    <path d="M89 308 Q108 280 187 277" stroke="#f1f585" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <circle cx="530" cy="258" r="66" fill="#68432c"/>
+    <circle cx="527" cy="251" r="63" fill="url(#gold)"/>
+    <circle cx="527" cy="251" r="50" fill="#175548"/>
+    <path d="M526 208 L552 245 539 244 561 270 533 269 533 287 519 287 519 269 491 269 513 243 502 244Z" fill="#fff3a6"/>
+  </g>
+  <use href="#star" transform="translate(801 900) scale(.53)"/>
+</svg>
+</header>
+<section class="contact">
+  <h2>앱 없이도 삭제를 요청할 수 있어요</h2>
+  <p>청솔제이(everpinej)의 <strong>오늘도 캠핑 - 동물 캠핑장 키우기</strong> 계정과 클라우드 기록을 삭제하려면 아래 버튼으로 요청 메일을 작성해 보내 주세요. 게임을 다시 설치할 필요는 없습니다.</p>
+  <a class="action" href="mailto:contact@everpinej.com?subject=오늘도%20캠핑%20게임%20계정%20삭제%20요청&amp;body=게임%20계정과%20클라우드%20기록%20삭제를%20요청합니다.%0A로그인%20방법%28Apple%20또는%20Google%29%3A%20">삭제 요청 메일 작성</a>
+  <p>메일 앱이 열리지 않으면 <strong>contact@everpinej.com</strong>으로 ‘오늘도 캠핑 게임 계정 삭제 요청’이라는 제목과 로그인 방법(Apple 또는 Google)을 보내 주세요. 비밀번호, 인증 코드, 결제 정보, 백업 파일은 보내지 마세요.</p>
+  <p>본인 확인에 필요한 최소한의 정보와 처리 절차를 회신으로 안내합니다. 본인 확인 후 지체 없이 게임 계정과 클라우드 기록을 삭제하고 결과를 알려드립니다. 처리가 끝나면 법령에 따라 보관해야 하는 자료를 제외하고 문의 메일과 첨부 파일을 삭제합니다.</p>
+</section>
+<section>
+  <h2>앱에서 직접 삭제하기</h2>
+  <ol>
+    <li>삭제할 기록을 저장한 계정으로 로그인하세요.</li>
+    <li>첫 화면이나 영업 중 <strong>설정 → 저장과 계정 → 계정 삭제</strong>를 선택하세요.</li>
+    <li>안내에 따라 같은 계정으로 본인 확인을 완료하고 삭제 결과를 확인하세요.</li>
+  </ol>
+  <p>삭제 중 오류가 발생하면 위 이메일로 문의해 주세요. 로그아웃이나 앱 삭제만으로는 계정이 삭제되지 않아요. 로그인한 적이 없다면 별도 게임 계정은 없어요.</p>
+</section>
+<section>
+  <h2>삭제 범위</h2>
+  <p><strong>삭제되는 정보</strong>는 오늘도 캠핑의 로그인 계정과 해당 계정의 클라우드 진행 기록, 저장 순번, 수정 시각입니다. 완료 후 계정에서 진행 기록을 되돌릴 수 없어요.</p>
+  <p><strong>직접 관리하는 기록</strong>에는 이 기기의 진행 기록과 따로 내보낸 백업 파일이 있어요. 필요한 경우 각 기기와 파일을 저장한 위치에서 별도로 지워 주세요.</p>
+  <p>Apple·Google 계정 자체와 스토어 구매 기록은 각 서비스에서 관리합니다. 별도 문의 메일, 인증 관련 보안 기록과 보관 기준에 대해서는 <a href="../privacy/">개인정보처리방침</a>을 참고하세요.</p>
+</section>
+</main>
+<footer><span>청솔제이 · everpinej</span><a href="../privacy/">개인정보처리방침</a></footer>
+</div>
+</body>
+</html>
