@@ -40,7 +40,7 @@ input{pointer-events:auto;font:inherit;font-size:16px;width:190px;min-height:44p
 #join{margin-bottom:6px}#act #join button,#rename button{background:#ffd68a;color:#1c1710;text-shadow:none;border-radius:24px}
 #sheet{position:fixed;inset:0;background:#1c171066;display:flex;z-index:2}#sheet section{background:#1c1710e6;width:min(420px,100%);height:100%;overflow-y:auto;padding:18px 20px 24px;overscroll-behavior:contain}
 #sheet header{display:flex;justify-content:space-between;align-items:center}#sheet h2{margin:0;font-size:26px}#sheet nav{display:flex;gap:6px;margin:8px 0 10px -4px}#sheet nav button{border-radius:24px;padding:6px 16px}#sheet nav button[aria-pressed=true]{background:#fff8ea;color:#1c1710}
-#list{list-style:none;margin:0;padding:0}#list li{display:flex;gap:12px;align-items:baseline;padding:7px 0}#list b{flex:1;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list small{width:112px;text-align:right;font-size:15px;opacity:.8;font-variant-numeric:tabular-nums}#note,.fine{font-size:15px;opacity:.85}#rename{margin-top:18px}#rename span{justify-content:flex-start}
+#list{list-style:none;margin:0;padding:0}#list li{display:flex;gap:12px;align-items:baseline;padding:7px 0}#list b{flex:1;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list small{width:112px;text-align:right;font-size:15px;opacity:.8;font-variant-numeric:tabular-nums}#note,.fine{font-size:15px;opacity:.85}#rename{margin-top:18px}#stat{padding-left:0;font-size:15px;text-decoration:underline;text-underline-offset:3px}#rename span{justify-content:flex-start}
 @media(max-width:899px){#rankbtn{font-size:14px;line-height:1.45;padding-top:6px}#rank>.rr{width:176px}#rank .rr:not(.me):nth-child(n+5){display:none}#ui.fly #rankbtn,#ui.done #rankbtn{opacity:0;pointer-events:none}#msg{top:max(15%,124px)}}
 #load{position:fixed;inset:0;background:#3a3226;display:grid;place-content:center;text-align:center;transition:opacity 1.4s;font-size:18px}
 #load b{font-size:44px;line-height:1.3}
@@ -51,7 +51,7 @@ input{pointer-events:auto;font:inherit;font-size:16px;width:190px;min-height:44p
 <div id="n" aria-live="polite"><span id="nn"></span><small id="nx"></small></div><div id="msg" aria-live="polite"></div>
 <div id="places" role="group" aria-label="장소 고르기" hidden></div><div id="act"><div id="rk" aria-live="polite"></div><form id="join" hidden><label for="jn" data-t="name"></label><span><input id="jn" maxlength="14" autocomplete="nickname" ><button data-t="save"></button></span><output></output></form><button id="again" hidden>다른 돌 줍기</button></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden><section><header><h2 id="sh" data-t="rank"></h2><button id="close" data-t="close"></button></header><nav><button id="t-week" data-t="week"></button><button id="t-all" data-t="all"></button></nav><ol id="list"></ol><p id="note"></p>
-<form id="rename"><label for="nm" data-t="name"></label><span><input id="nm" maxlength="14" autocomplete="nickname" ><button data-t="save"></button></span><output></output></form><p class="fine" data-t="fine"></p></section></div>
+<form id="rename"><label for="nm" data-t="name"></label><span><input id="nm" maxlength="14" autocomplete="nickname" ><button data-t="save"></button></span><output></output></form><p class="fine" data-t="fine"></p><button id="stat" hidden></button></section></div>
 <div id="load"><b data-t="title">물수제비</b><span id="lt" data-t="load">물가로 내려가는 중</span></div>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 <script>addEventListener('error',e=>{if(e.target.tagName==='LINK')return;document.getElementById('lt').textContent='이 브라우저에서는 3D 화면을 열 수 없어요. 최신 크롬이나 사파리로 열어 주세요.';console.error(e.message)},true)</script>
@@ -72,7 +72,7 @@ const STR = {
     n: k => k + '번', res: k => `${k}번 튕겼어요`, cross: k => `${k}번 튕겨 건너편에 닿았어요`, sink: '퐁당, 가라앉았어요', rec: ', 새 기록!', stat: (d, v, a) => `${d}m, 던진 속도 시속 ${v}km, 물에 닿은 각도 ${a}도.`,
     tips: ['너무 가파르게 꽂혔어요. 더 아래에서 일찍 놓아 보세요.', '더 납작한 돌이면 훨씬 잘 튕깁니다.', '손목을 더 빠르게 튕겨 보세요.', '몸을 낮춰 더 깊이 당기면 물에 얕게 닿습니다.'],
     rank: '랭킹', week: '이번 주', all: '전체', ex: '예시', none: '아직 기록이 없어요', firstUp: '첫 기록의 주인공이 되어 보세요.', weekNote: '매주 월요일에 새로 시작합니다. 네 장소의 기록을 모두 합친 순위예요.', allNote: '지금까지의 최고 기록입니다. 네 장소의 기록을 모두 합친 순위예요.', exNote: '지금은 화면 확인용 예시 이름입니다.', close: '닫기', open: '랭킹 전체 보기', place: '장소 고르기', canvas: '1인칭 물수제비 게임 화면',
-    name: '랭킹에 보일 이름', save: '이름 바꾸기', saved: '저장했어요', fine: '이름과 게임 기록만 저장합니다. 삭제 요청은 contact@everpinej.com', me: (r, a) => `이번 주 ${r}위` + (a ? `, 전체 ${a}위` : ''), next: (w, k) => `다음 상대 ${w} ${k}번`, over: w => `${w} 님을 넘었어요`, top: '1위 기록을 넘었어요!',
+    name: '랭킹에 보일 이름', save: '이름 바꾸기', saved: '저장했어요', fine: '이름과 게임 기록만 저장합니다. 삭제 요청은 contact@everpinej.com. 방문자 수를 알기 위해 구글 애널리틱스를 씁니다.', statOff: '방문 통계 끄기', statOn: '방문 통계 켜기', me: (r, a) => `이번 주 ${r}위` + (a ? `, 전체 ${a}위` : ''), next: (w, k) => `다음 상대 ${w} ${k}번`, over: w => `${w} 님을 넘었어요`, top: '1위 기록을 넘었어요!',
     err: { name: '글자와 숫자로 2~14자까지 쓸 수 있어요', bad: '다른 이름을 써 주세요', taken: '이미 다른 분이 쓰는 이름이에요', wait: '조금 뒤에 다시 올려 주세요', net: '기록을 올리지 못했어요. 다음 던지기 때 다시 올립니다.', nameNet: '연결이 불안정해요. 다시 눌러 주세요.' },
     auto: [['졸린', '날쌘', '느긋한', '용감한', '수줍은', '반짝이는', '배고픈', '신나는', '고요한', '엉뚱한'], ['수달', '조약돌', '물총새', '개구리', '소금쟁이', '돌고래', '두루미', '거북이', '물방울', '해오라기']], sep: ' ' },
   en: { title: 'Stone Skipping', load: 'Walking down to the water', going: p => `Heading to the ${p.toLowerCase()}`,
@@ -82,7 +82,7 @@ const STR = {
     n: k => k + (k === 1 ? ' skip' : ' skips'), res: k => k + (k === 1 ? ' skip' : ' skips'), cross: k => `${k} skips, all the way across`, sink: 'Plop. It sank', rec: ', new best!', stat: (d, v, a) => `${d} m, thrown at ${v} km/h, hit the water at ${a}°.`,
     tips: ['Too steep. Release earlier and lower.', 'A flatter stone skips much better.', 'Flick your wrist faster.', 'Pull further down to crouch and hit the water at a shallower angle.'],
     rank: 'Ranking', week: 'This week', all: 'All time', ex: 'sample', none: 'No records yet', firstUp: 'Be the first on the board.', weekNote: 'Resets every Monday. All four places share one ranking.', allNote: 'Best throws so far. All four places share one ranking.', exNote: 'These are sample names for preview.', close: 'Close', open: 'Show full ranking', place: 'Choose a place', canvas: 'First-person stone skipping game',
-    name: 'Your name on the ranking', save: 'Change name', saved: 'Saved', fine: 'We store only your name and game records. To delete them, write to contact@everpinej.com', me: (r, a) => `#${r} this week` + (a ? `, #${a} all time` : ''), next: (w, k) => `Next: ${w}, ${k}`, over: w => `You passed ${w}`, top: 'You beat first place!',
+    name: 'Your name on the ranking', save: 'Change name', saved: 'Saved', fine: 'We store only your name and game records. To delete them, write to contact@everpinej.com. We use Google Analytics to count visits.', statOff: 'Turn off visit statistics', statOn: 'Turn on visit statistics', me: (r, a) => `#${r} this week` + (a ? `, #${a} all time` : ''), next: (w, k) => `Next: ${w}, ${k}`, over: w => `You passed ${w}`, top: 'You beat first place!',
     err: { name: 'Use 2 to 14 letters or numbers', bad: 'Please choose another name', taken: 'That name is taken', wait: 'Please try again in a moment', net: 'Could not send your record. It will be sent after your next throw.', nameNet: 'Connection problem. Please try again.' },
     auto: [['Sleepy', 'Swift', 'Calm', 'Brave', 'Shy', 'Lucky', 'Hungry', 'Happy', 'Quiet', 'Silly'], ['Otter', 'Pebble', 'Heron', 'Frog', 'Koi', 'Crane', 'Turtle', 'Duck', 'Ripple', 'Newt']], sep: ' ' },
   zh: { title: '打水漂', load: '正在走向水边', going: p => `正在前往${p}`,
@@ -92,7 +92,7 @@ const STR = {
     n: k => k + '次', res: k => `弹了${k}次`, cross: k => `弹了${k}次，打到对岸了`, sink: '扑通，沉下去了', rec: '，新纪录！', stat: (d, v, a) => `${d}米，出手时速${v}公里，入水角度${a}度。`,
     tips: ['角度太陡了。放低一点，早点松手。', '换更扁的石头会弹得更好。', '手腕再甩快一点。', '拉得更低、压低身体，入水角度会更平。'],
     rank: '排行榜', week: '本周', all: '总榜', ex: '示例', none: '还没有纪录', firstUp: '来创下第一个纪录吧。', weekNote: '每周一重新开始。四个地点合并排名。', allNote: '至今为止的最好纪录。四个地点合并排名。', exNote: '目前显示的是预览用的示例名字。', close: '关闭', open: '查看完整排行榜', place: '选择地点', canvas: '第一人称打水漂游戏画面',
-    name: '排行榜上的名字', save: '修改名字', saved: '已保存', fine: '只保存名字和游戏纪录。如需删除，请联系 contact@everpinej.com', me: (r, a) => `本周第${r}名` + (a ? `，总榜第${a}名` : ''), next: (w, k) => `下一个对手 ${w} ${k}次`, over: w => `超过了${w}`, top: '超过第一名了！',
+    name: '排行榜上的名字', save: '修改名字', saved: '已保存', fine: '只保存名字和游戏纪录。如需删除，请联系 contact@everpinej.com. 我们使用 Google Analytics 统计访问量。', statOff: '关闭访问统计', statOn: '开启访问统计', me: (r, a) => `本周第${r}名` + (a ? `，总榜第${a}名` : ''), next: (w, k) => `下一个对手 ${w} ${k}次`, over: w => `超过了${w}`, top: '超过第一名了！',
     err: { name: '请使用2到14个文字或数字', bad: '请换一个名字', taken: '这个名字已被使用', wait: '请稍后再试', net: '纪录上传失败，下次扔石头后会重新上传。', nameNet: '网络不稳定，请再试一次。' },
     auto: [['爱睡的', '敏捷的', '悠闲的', '勇敢的', '害羞的', '闪亮的', '贪吃的', '开心的', '安静的', '调皮的'], ['水獭', '小石子', '翠鸟', '青蛙', '锦鲤', '海豚', '白鹤', '乌龟', '水滴', '鸭子']], sep: '' },
   ja: { title: '水切り', load: '水辺へ向かっています', going: p => `${p}へ向かっています`,
@@ -102,7 +102,7 @@ const STR = {
     n: k => k + '回', res: k => `${k}回跳ねました`, cross: k => `${k}回跳ねて向こう岸に届きました`, sink: 'ぽちゃん、沈みました', rec: '、新記録！', stat: (d, v, a) => `${d}m、投げた速さ 時速${v}km、水面との角度 ${a}度。`,
     tips: ['角度が急すぎました。もっと低く、早めに離しましょう。', 'もっと平たい石ならよく跳ねます。', '手首をもっと素早くはじきましょう。', '深く引いて姿勢を低くすると、浅い角度で当たります。'],
     rank: 'ランキング', week: '今週', all: '全期間', ex: 'サンプル', none: 'まだ記録がありません', firstUp: '最初の記録を残しましょう。', weekNote: '毎週月曜日にリセットされます。4つの場所を合わせた順位です。', allNote: 'これまでの最高記録です。4つの場所を合わせた順位です。', exNote: '今は確認用のサンプル名です。', close: '閉じる', open: 'ランキングをすべて見る', place: '場所を選ぶ', canvas: '一人称の水切りゲーム画面',
-    name: 'ランキングに表示する名前', save: '名前を変更', saved: '保存しました', fine: '名前とゲーム記録だけを保存します。削除のご依頼は contact@everpinej.com', me: (r, a) => `今週 ${r}位` + (a ? `、全期間 ${a}位` : ''), next: (w, k) => `次の相手 ${w} ${k}回`, over: w => `${w}さんを超えました`, top: '1位の記録を超えました！',
+    name: 'ランキングに表示する名前', save: '名前を変更', saved: '保存しました', fine: '名前とゲーム記録だけを保存します。削除のご依頼は contact@everpinej.com. 訪問数の把握に Google アナリティクスを使用しています。', statOff: '訪問統計をオフにする', statOn: '訪問統計をオンにする', me: (r, a) => `今週 ${r}位` + (a ? `、全期間 ${a}位` : ''), next: (w, k) => `次の相手 ${w} ${k}回`, over: w => `${w}さんを超えました`, top: '1位の記録を超えました！',
     err: { name: '文字と数字で2〜14文字にしてください', bad: '別の名前にしてください', taken: 'その名前は使われています', wait: '少し待ってからもう一度お試しください', net: '記録を送信できませんでした。次に投げたとき再送します。', nameNet: '接続が不安定です。もう一度押してください。' },
     auto: [['ねむい', 'すばやい', 'のんびり', '勇敢な', 'はにかむ', 'きらめく', 'はらぺこ', 'ごきげん', '静かな', 'おどける'], ['カワウソ', '小石', 'カワセミ', 'カエル', '錦鯉', 'イルカ', '鶴', 'カメ', 'しずく', 'カモ']], sep: '' } };
 const saved = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch { return null } };
@@ -112,7 +112,7 @@ const paintSay = () => { if (!sayFn) return; const [a, b = ''] = sayFn(); $('msg
 const setRk = f => { rkFn = f; $('rk').textContent = f ? f() : '' };
 function applyLang(v) {
   if (v) { lang = v; saved('mulsu_lang', v) } L = STR[lang]; document.documentElement.lang = { zh: 'zh-Hans' }[lang] || lang; document.title = L.title; $('lang').value = lang; for (const e of document.querySelectorAll('[data-t]')) e.textContent = L[e.dataset.t];
-  $('c').setAttribute('aria-label', L.canvas); $('places').setAttribute('aria-label', L.place); $('rankbtn').setAttribute('aria-label', L.open); for (const b of $('places').children) b.textContent = pname(b.dataset.p); if (!v) return;
+  $('c').setAttribute('aria-label', L.canvas); $('places').setAttribute('aria-label', L.place); $('rankbtn').setAttribute('aria-label', L.open); for (const b of $('places').children) b.textContent = pname(b.dataset.p); if (!v) return; paintStat(); track('lang_' + v);
   $('snd').textContent = soundOn ? L.on : L.off; $('again').textContent = mode === 'done' ? L.more : L.other; for (const f of [$('join'), $('rename')]) f.querySelector('output').textContent = ''; $('nx').textContent = ''; paintSay(); setRk(rkFn); renderRank();
 }
 $('lang').onchange = e => { applyLang(e.target.value); canvas.focus() }; applyLang();
@@ -601,6 +601,21 @@ function chase(n) { // 던지는 동안: 방금 넘은 사람과 다음 상대
   if (over) { $('nx').textContent = next ? L.over(over.name) : s; passT = now + 650 } else if (now > passT) $('nx').textContent = s;
 }
 
+/* ───────── 방문 통계 (구글 애널리틱스 4) ───────── 이름·기록·입력 내용은 보내지 않고, 정해 둔 행동 이름만 센다 */
+const GA_ID = 'G-70SG6W6BCE', gaOn = /^G-[A-Z0-9]{8,12}$/.test(GA_ID) && location.hostname === 'everpinej.com' && location.protocol === 'https:'; let gaReady = false, gaAllowed = saved('mulsu_stat') !== 'off' && !navigator.globalPrivacyControl;
+function gtag() { (window.dataLayer ||= []).push(arguments) }
+function gaStart() {
+  if (!gaOn || !gaAllowed || gaReady) return; gaReady = true; const u = new URL(location.origin + '/mulsujebi/'), from = new URLSearchParams(location.search); for (const k of ['utm_source', 'utm_medium', 'utm_campaign']) if (from.get(k)) u.searchParams.set(k, from.get(k).slice(0, 40));
+  const no = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+  gtag('consent', 'default', { analytics_storage: 'granted', ...no }); gtag('consent', 'default', { analytics_storage: 'denied', ...no, region: 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ') });
+  gtag('js', new Date()); gtag('config', GA_ID, { page_location: u.href, page_title: '물수제비', allow_google_signals: false, allow_ad_personalization_signals: false, cookie_prefix: 'mulsujebi', cookie_path: '/mulsujebi/', cookie_domain: 'none', cookie_flags: 'SameSite=Lax;Secure', cookie_expires: 15552000 });
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.append(s);
+}
+const track = name => { if (gaReady && gaAllowed) gtag('event', name, { send_to: GA_ID }) };
+function paintStat() { const b = $('stat'); b.hidden = !gaOn; b.textContent = gaAllowed ? L.statOff : L.statOn }
+$('stat').onclick = () => { gaAllowed = !gaAllowed; saved('mulsu_stat', gaAllowed ? 'on' : 'off'); window['ga-disable-' + GA_ID] = !gaAllowed; if (!gaAllowed) for (const c of ['mulsujebi_ga', 'mulsujebi_ga_' + GA_ID.slice(2)]) document.cookie = c + '=; Max-Age=0; Path=/mulsujebi/'; gaStart(); paintStat() };
+gaStart(); paintStat();
+
 let best; const bkey = () => place === 'river' ? 'mulsu1' : 'mulsu1_' + place;
 const loadBest = () => { best = { n: 0, d: 0 }; try { best = { ...best, ...JSON.parse(localStorage.getItem(bkey()) || '{}') } } catch { } };
 const showBest = () => $('best').textContent = best.n && !board ? `${pname(place)} ${L.n(best.n)}, ${best.d.toFixed(1)}m` : '';
@@ -621,7 +636,7 @@ function take(s) {
 }
 function launch(vn, dx, relY, low) { // vn: 화면 높이/초, relY: 놓은 높이(0 아래 ~ 1 위)
   const V = min(24, 5 + 19 * (1 - exp(-vn / 2.9))), yaw = clamp(aimYaw + dx * 0.55, -0.5, 0.5), pitch = lerp(-0.07, 0.24, clamp((relY - 0.42) / 0.5, 0, 1)) * (relY > 0.42 ? 1 : 1);
-  thr = { V, yaw, pitch, h: lerp(0.92, 0.42, low), t: 0, out: false }; setMode('fly'); hush(); first = false; sfx.whoosh(V);
+  thr = { V, yaw, pitch, h: lerp(0.92, 0.42, low), t: 0, out: false }; setMode('fly'); hush(); if (first) track('first_throw'); track('throw'); first = false; sfx.whoosh(V);
 }
 function release() { // 손을 떠나는 순간
   const { V, yaw, pitch, h } = thr; thr.out = true; const p = stone.getWorldPosition(V3()); scene.attach(stone);
@@ -719,7 +734,7 @@ function setPlace(id) {
   loadBest(); renderRank(); loadBoard(); ambience(); $('n').className = ''; setMode('arrive'); aimYaw = pull = pullX = 0; cur.p.set(0, 1.62 + ground(0, 2), 2.15); cur.yaw = 0; cur.pitch = -0.1; cur.fov = 58; say(() => L[place]); tick(0.001);
 }
 let going = false; function travel(id) { if (going || id === place) return; going = true; canvas.focus(); audio(); $('lt').textContent = L.going(pname(id)); $('load').hidden = false; $('load').offsetWidth; $('load').style.cssText = 'opacity:1;transition:opacity .35s'; game.auto = false;
-  setTimeout(() => { setPlace(id); draw(); game.auto = true; $('load').style.cssText = 'opacity:0;pointer-events:none'; setTimeout(() => { $('load').hidden = true; going = false }, 1450) }, 420) }
+  setTimeout(() => { setPlace(id); track('place_' + id); draw(); game.auto = true; $('load').style.cssText = 'opacity:0;pointer-events:none'; setTimeout(() => { $('load').hidden = true; going = false }, 1450) }, 420) }
 for (const id in PLACES) { const b = Object.assign(document.createElement('button'), { textContent: pname(id), id: 'p-' + id }); b.dataset.p = id; b.onclick = () => travel(id); $('places').append(b) }
 let start = 'river'; try { const v = localStorage.getItem('mulsu_place'); if (PLACES[v]) start = v } catch { }
 setPlace(start); draw(); $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => $('load').hidden = true, 1500); requestAnimationFrame(loop);
