@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>물수제비</title>
+<meta name="description" content="물가에서 조약돌을 직접 골라 던지는 1인칭 물수제비. 강가, 바다, 비 오는 숲, 작은 연못에서 기록을 겨뤄 보세요.">
+<link rel="canonical" href="https://everpinej.com/mulsujebi/"><link rel="icon" href="/logo-512.png">
+<meta property="og:type" content="website"><meta property="og:title" content="물수제비, 몇 번까지 튕길 수 있나요?"><meta property="og:description" content="조약돌을 골라 던지는 1인칭 물수제비. 이번 주 랭킹에 도전해 보세요."><meta property="og:url" content="https://everpinej.com/mulsujebi/"><meta property="og:image" content="https://everpinej.com/mulsujebi/og.jpg"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#3a3226">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#3a3226;color:#fff8ea;font:17px/1.5 'Gowun Batang',AppleMyungjo,serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#ui{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 10px #000a,0 0 2px #0008}
+#ui::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#0006 115%)}
+#ui.pick::before{background:linear-gradient(#1c1710b0,#0000 30%)}
+#best{position:absolute;left:18px;top:14px;font-size:15px}
+#tr{position:absolute;right:4px;top:4px;display:flex}#lang{pointer-events:auto;font:inherit;color:inherit;text-shadow:inherit;background:none;border:0;min-height:44px;padding:8px 4px;cursor:pointer;appearance:none;-webkit-appearance:none;text-align:right}#lang option{background:#1c1710;color:#fff8ea}#lang:focus-visible{outline:2px solid #fff8ea;border-radius:8px}
+:lang(ja){font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif}:lang(zh-Hans){font-family:'Songti SC','Noto Serif SC','Noto Serif CJK SC',serif}
+button{pointer-events:auto;font:inherit;color:inherit;text-shadow:inherit;background:none;border:0;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #fff8ea;outline-offset:-4px;border-radius:8px}
+#n{position:absolute;left:0;right:0;top:11%;text-align:center;font-size:clamp(64px,13vh,120px);line-height:1;font-weight:700;opacity:0;transition:opacity .2s}
+#n.on{opacity:1;transition:none}
+#msg{position:absolute;z-index:0;max-width:640px;margin:auto;left:20px;right:20px;top:9%;text-align:center;transition:opacity .5s;text-wrap:balance;word-break:keep-all}
+#msg{text-shadow:0 0 3px #1c1710e0,0 1px 7px #1c1710c0,0 0 18px #1c171080}
+#msg b{display:block;font-size:26px;line-height:1.3}
+#msg small{display:block;font-size:16px}
+#act{position:absolute;left:0;right:0;bottom:4%;text-align:center}
+#act button{background:#1c1710a8;border-radius:24px;padding:8px 22px}
+#places{position:absolute;left:8px;right:8px;bottom:4%;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#places button{background:#1c1710b0;border-radius:24px;padding:8px 16px;white-space:nowrap}
+#places button[aria-pressed=true]{background:#fff8ea;color:#1c1710;text-shadow:none}
+#msg{top:max(9%,78px)}
+#rankbtn{position:absolute;left:4px;top:4px;text-align:left;font-size:15px;line-height:1.55;text-shadow:0 0 3px #1c1710e0,0 1px 7px #1c1710c0,0 0 16px #1c171080;transition:opacity .5s}
+#rank{display:block}#rank>span{display:flex;gap:8px;width:200px}#rank .rh{opacity:.9;width:auto}#rank i,#list i{font-style:normal;width:1.4em;text-align:right;font-variant-numeric:tabular-nums}#rank b{flex:1;min-width:0;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rank .first{width:auto}#rank .me,#list .me{color:#ffd68a;font-weight:700}#rank .me b,#list .me b{font-weight:700}
+#nx{display:block;font-size:18px;font-weight:400;line-height:1.5;margin-top:8px}
+#rk{font-size:20px;margin-bottom:10px;color:#ffd68a;font-weight:700;text-shadow:0 0 3px #1c1710e0,0 1px 8px #1c1710c0}#rk:empty{display:none}
+form span{display:flex;gap:6px;justify-content:center;margin-top:6px}form label{font-size:16px}form output{display:block;min-height:22px;font-size:15px;color:#ffd68a}
+input{pointer-events:auto;font:inherit;font-size:16px;width:190px;min-height:44px;padding:6px 14px;border:0;border-radius:24px;background:#fff8ea;color:#1c1710;-webkit-user-select:text;user-select:text}input:focus-visible{outline:3px solid #ffd68a}
+#join{margin-bottom:6px}#act #join button,#rename button{background:#ffd68a;color:#1c1710;text-shadow:none;border-radius:24px}
+#sheet{position:fixed;inset:0;background:#1c171066;display:flex;z-index:2}#sheet section{background:#1c1710e6;width:min(420px,100%);height:100%;overflow-y:auto;padding:18px 20px 24px;overscroll-behavior:contain}
+#sheet header{display:flex;justify-content:space-between;align-items:center}#sheet h2{margin:0;font-size:26px}#sheet nav{display:flex;gap:6px;margin:8px 0 10px -4px}#sheet nav button{border-radius:24px;padding:6px 16px}#sheet nav button[aria-pressed=true]{background:#fff8ea;color:#1c1710}
+#list{list-style:none;margin:0;padding:0}#list li{display:flex;gap:12px;align-items:baseline;padding:7px 0}#list b{flex:1;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list small{width:112px;text-align:right;font-size:15px;opacity:.8;font-variant-numeric:tabular-nums}#note,.fine{font-size:15px;opacity:.85}#rename{margin-top:18px}#rename span{justify-content:flex-start}
+@media(max-width:899px){#rankbtn{font-size:14px;line-height:1.45;padding-top:6px}#rank>.rr{width:176px}#rank .rr:not(.me):nth-child(n+5){display:none}#ui.fly #rankbtn,#ui.done #rankbtn{opacity:0;pointer-events:none}#msg{top:max(15%,124px)}}
+#load{position:fixed;inset:0;background:#3a3226;display:grid;place-content:center;text-align:center;transition:opacity 1.4s;font-size:18px}
+#load b{font-size:44px;line-height:1.3}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="1인칭 물수제비 게임 화면"></canvas>
+<div id="ui"><div id="best"></div><button id="rankbtn" aria-label="랭킹 전체 보기" hidden><span id="rank"></span></button><div id="tr"><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option></select><button id="snd" aria-pressed="true" data-t="on">소리 켬</button></div>
+<div id="n" aria-live="polite"><span id="nn"></span><small id="nx"></small></div><div id="msg" aria-live="polite"></div>
+<div id="places" role="group" aria-label="장소 고르기" hidden></div><div id="act"><div id="rk" aria-live="polite"></div><form id="join" hidden><label for="jn" data-t="name"></label><span><input id="jn" maxlength="14" autocomplete="nickname" ><button data-t="save"></button></span><output></output></form><button id="again" hidden>다른 돌 줍기</button></div></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden><section><header><h2 id="sh" data-t="rank"></h2><button id="close" data-t="close"></button></header><nav><button id="t-week" data-t="week"></button><button id="t-all" data-t="all"></button></nav><ol id="list"></ol><p id="note"></p>
+<form id="rename"><label for="nm" data-t="name"></label><span><input id="nm" maxlength="14" autocomplete="nickname" ><button data-t="save"></button></span><output></output></form><p class="fine" data-t="fine"></p></section></div>
+<div id="load"><b data-t="title">물수제비</b><span id="lt" data-t="load">물가로 내려가는 중</span></div>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script>addEventListener('error',e=>{if(e.target.tagName==='LINK')return;document.getElementById('lt').textContent='이 브라우저에서는 3D 화면을 열 수 없어요. 최신 크롬이나 사파리로 열어 주세요.';console.error(e.message)},true)</script>
+<script type="module">
+import * as THREE from 'three';
+const $ = i => document.getElementById(i), { sin, cos, abs, min, max, PI, hypot, exp, atan2, sqrt } = Math;
+const clamp = (x, a, b) => max(a, min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x) };
+let seed = 7; const R = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+
+const canvas = $('c');
+/* ───────── 언어 ───────── */
+const STR = {
+  ko: { title: '물수제비', load: '물가로 내려가는 중', going: p => ({ 강가: '강가로', 바다: '바다로', '비 오는 숲': '비 오는 숲으로', '작은 연못': '작은 연못으로' })[p] + ' 가는 중',
+    river: ['강가', '해 질 무렵, 잔잔하게 흐르는 강'], sea: ['바다', '파도가 밀려오는 검은 몽돌 해변. 물마루에 부딪히면 방향이 바뀝니다.'], forest: ['비 오는 숲', '빗방울이 떨어지는 안개 낀 숲속 호수'], pond: ['작은 연못', '거울처럼 고요한 아침 연못. 건너편까지 닿아 보세요.'],
+    on: '소리 켬', off: '소리 끔', pick: '던질 돌을 고르세요', pick2: '납작하고 손바닥만 한 돌이 잘 튕깁니다. 끌면 주변을 둘러봅니다.', big: '한 손에 쥐기엔 너무 커요', big2: '조금 더 작은 돌을 골라 보세요.', other: '다른 돌 줍기', more: '돌 하나 더 줍기',
+    stone: ['아주 납작한 돌', '납작한 돌', '조금 도톰한 돌', '둥근 돌'], how: '화면을 누르고 아래로 당겼다가, 물 쪽으로 빠르게 튕기며 놓으세요.', round: '둥글수록 튕기기 어렵습니다.', slow: '더 빠르게 튕기며 놓으세요', slow2: '아래로 당겼다가 물 쪽으로 휙 밀어 올립니다.',
+    n: k => k + '번', res: k => `${k}번 튕겼어요`, cross: k => `${k}번 튕겨 건너편에 닿았어요`, sink: '퐁당, 가라앉았어요', rec: ', 새 기록!', stat: (d, v, a) => `${d}m, 던진 속도 시속 ${v}km, 물에 닿은 각도 ${a}도.`,
+    tips: ['너무 가파르게 꽂혔어요. 더 아래에서 일찍 놓아 보세요.', '더 납작한 돌이면 훨씬 잘 튕깁니다.', '손목을 더 빠르게 튕겨 보세요.', '몸을 낮춰 더 깊이 당기면 물에 얕게 닿습니다.'],
+    rank: '랭킹', week: '이번 주', all: '전체', ex: '예시', none: '아직 기록이 없어요', firstUp: '첫 기록의 주인공이 되어 보세요.', weekNote: '매주 월요일에 새로 시작합니다. 네 장소의 기록을 모두 합친 순위예요.', allNote: '지금까지의 최고 기록입니다. 네 장소의 기록을 모두 합친 순위예요.', exNote: '지금은 화면 확인용 예시 이름입니다.', close: '닫기', open: '랭킹 전체 보기', place: '장소 고르기', canvas: '1인칭 물수제비 게임 화면',
+    name: '랭킹에 보일 이름', save: '이름 바꾸기', saved: '저장했어요', fine: '이름과 게임 기록만 저장합니다. 삭제 요청은 contact@everpinej.com', me: (r, a) => `이번 주 ${r}위` + (a ? `, 전체 ${a}위` : ''), next: (w, k) => `다음 상대 ${w} ${k}번`, over: w => `${w} 님을 넘었어요`, top: '1위 기록을 넘었어요!',
+    err: { name: '글자와 숫자로 2~14자까지 쓸 수 있어요', bad: '다른 이름을 써 주세요', taken: '이미 다른 분이 쓰는 이름이에요', wait: '조금 뒤에 다시 올려 주세요', net: '기록을 올리지 못했어요. 다음 던지기 때 다시 올립니다.', nameNet: '연결이 불안정해요. 다시 눌러 주세요.' },
+    auto: [['졸린', '날쌘', '느긋한', '용감한', '수줍은', '반짝이는', '배고픈', '신나는', '고요한', '엉뚱한'], ['수달', '조약돌', '물총새', '개구리', '소금쟁이', '돌고래', '두루미', '거북이', '물방울', '해오라기']], sep: ' ' },
+  en: { title: 'Stone Skipping', load: 'Walking down to the water', going: p => `Heading to the ${p.toLowerCase()}`,
+    river: ['River', 'A calm river at sunset'], sea: ['Sea', 'A black pebble beach with rolling waves. Hitting a crest changes the bounce.'], forest: ['Rainy forest', 'A misty forest lake in the rain'], pond: ['Small pond', 'A mirror-still pond in the morning. Try to reach the far bank.'],
+    on: 'Sound on', off: 'Sound off', pick: 'Pick a stone', pick2: 'Flat, palm-sized stones skip best. Drag to look around.', big: 'Too big for one hand', big2: 'Try a smaller stone.', other: 'Pick another stone', more: 'Throw another',
+    stone: ['Very flat stone', 'Flat stone', 'Thick stone', 'Round stone'], how: 'Press and pull down, then flick up toward the water and let go.', round: 'Round stones are hard to skip.', slow: 'Flick faster as you let go', slow2: 'Pull down, then swipe up quickly toward the water.',
+    n: k => k + (k === 1 ? ' skip' : ' skips'), res: k => k + (k === 1 ? ' skip' : ' skips'), cross: k => `${k} skips, all the way across`, sink: 'Plop. It sank', rec: ', new best!', stat: (d, v, a) => `${d} m, thrown at ${v} km/h, hit the water at ${a}°.`,
+    tips: ['Too steep. Release earlier and lower.', 'A flatter stone skips much better.', 'Flick your wrist faster.', 'Pull further down to crouch and hit the water at a shallower angle.'],
+    rank: 'Ranking', week: 'This week', all: 'All time', ex: 'sample', none: 'No records yet', firstUp: 'Be the first on the board.', weekNote: 'Resets every Monday. All four places share one ranking.', allNote: 'Best throws so far. All four places share one ranking.', exNote: 'These are sample names for preview.', close: 'Close', open: 'Show full ranking', place: 'Choose a place', canvas: 'First-person stone skipping game',
+    name: 'Your name on the ranking', save: 'Change name', saved: 'Saved', fine: 'We store only your name and game records. To delete them, write to contact@everpinej.com', me: (r, a) => `#${r} this week` + (a ? `, #${a} all time` : ''), next: (w, k) => `Next: ${w}, ${k}`, over: w => `You passed ${w}`, top: 'You beat first place!',
+    err: { name: 'Use 2 to 14 letters or numbers', bad: 'Please choose another name', taken: 'That name is taken', wait: 'Please try again in a moment', net: 'Could not send your record. It will be sent after your next throw.', nameNet: 'Connection problem. Please try again.' },
+    auto: [['Sleepy', 'Swift', 'Calm', 'Brave', 'Shy', 'Lucky', 'Hungry', 'Happy', 'Quiet', 'Silly'], ['Otter', 'Pebble', 'Heron', 'Frog', 'Koi', 'Crane', 'Turtle', 'Duck', 'Ripple', 'Newt']], sep: ' ' },
+  zh: { title: '打水漂', load: '正在走向水边', going: p => `正在前往${p}`,
+    river: ['河边', '夕阳下静静流淌的河'], sea: ['大海', '浪花涌来的黑色卵石滩。碰到浪尖会改变弹跳方向。'], forest: ['雨中森林', '雨滴落下、雾气弥漫的林中湖'], pond: ['小池塘', '清晨如镜的池塘。试着打到对岸吧。'],
+    on: '声音开', off: '声音关', pick: '挑一块石头', pick2: '扁平、手掌大小的石头最好用。拖动可以查看四周。', big: '太大了，一只手拿不住', big2: '换一块小一点的石头吧。', other: '换一块石头', more: '再扔一块',
+    stone: ['非常扁的石头', '扁石头', '稍厚的石头', '圆石头'], how: '按住屏幕向下拉，再朝水面快速甩出并松手。', round: '越圆越难弹起来。', slow: '松手时再甩快一点', slow2: '先向下拉，再朝水面快速上滑。',
+    n: k => k + '次', res: k => `弹了${k}次`, cross: k => `弹了${k}次，打到对岸了`, sink: '扑通，沉下去了', rec: '，新纪录！', stat: (d, v, a) => `${d}米，出手时速${v}公里，入水角度${a}度。`,
+    tips: ['角度太陡了。放低一点，早点松手。', '换更扁的石头会弹得更好。', '手腕再甩快一点。', '拉得更低、压低身体，入水角度会更平。'],
+    rank: '排行榜', week: '本周', all: '总榜', ex: '示例', none: '还没有纪录', firstUp: '来创下第一个纪录吧。', weekNote: '每周一重新开始。四个地点合并排名。', allNote: '至今为止的最好纪录。四个地点合并排名。', exNote: '目前显示的是预览用的示例名字。', close: '关闭', open: '查看完整排行榜', place: '选择地点', canvas: '第一人称打水漂游戏画面',
+    name: '排行榜上的名字', save: '修改名字', saved: '已保存', fine: '只保存名字和游戏纪录。如需删除，请联系 contact@everpinej.com', me: (r, a) => `本周第${r}名` + (a ? `，总榜第${a}名` : ''), next: (w, k) => `下一个对手 ${w} ${k}次`, over: w => `超过了${w}`, top: '超过第一名了！',
+    err: { name: '请使用2到14个文字或数字', bad: '请换一个名字', taken: '这个名字已被使用', wait: '请稍后再试', net: '纪录上传失败，下次扔石头后会重新上传。', nameNet: '网络不稳定，请再试一次。' },
+    auto: [['爱睡的', '敏捷的', '悠闲的', '勇敢的', '害羞的', '闪亮的', '贪吃的', '开心的', '安静的', '调皮的'], ['水獭', '小石子', '翠鸟', '青蛙', '锦鲤', '海豚', '白鹤', '乌龟', '水滴', '鸭子']], sep: '' },
+  ja: { title: '水切り', load: '水辺へ向かっています', going: p => `${p}へ向かっています`,
+    river: ['川辺', '夕暮れに静かに流れる川'], sea: ['海', '波が寄せる黒い小石の浜。波頭に当たると跳ね方が変わります。'], forest: ['雨の森', '雨粒が落ちる霧の森の湖'], pond: ['小さな池', '鏡のように静かな朝の池。向こう岸まで届くかな。'],
+    on: '音オン', off: '音オフ', pick: '投げる石を選んでください', pick2: '平たくて手のひらサイズの石がよく跳ねます。ドラッグで見回せます。', big: '片手で持つには大きすぎます', big2: 'もう少し小さい石を選んでください。', other: '別の石を拾う', more: 'もう一つ拾う',
+    stone: ['とても平たい石', '平たい石', '少し厚い石', '丸い石'], how: '画面を押して下に引き、水面に向かって素早くはじいて離します。', round: '丸い石ほど跳ねにくくなります。', slow: 'もっと素早くはじいてください', slow2: '下に引いてから、水面に向かって一気に上へ。',
+    n: k => k + '回', res: k => `${k}回跳ねました`, cross: k => `${k}回跳ねて向こう岸に届きました`, sink: 'ぽちゃん、沈みました', rec: '、新記録！', stat: (d, v, a) => `${d}m、投げた速さ 時速${v}km、水面との角度 ${a}度。`,
+    tips: ['角度が急すぎました。もっと低く、早めに離しましょう。', 'もっと平たい石ならよく跳ねます。', '手首をもっと素早くはじきましょう。', '深く引いて姿勢を低くすると、浅い角度で当たります。'],
+    rank: 'ランキング', week: '今週', all: '全期間', ex: 'サンプル', none: 'まだ記録がありません', firstUp: '最初の記録を残しましょう。', weekNote: '毎週月曜日にリセットされます。4つの場所を合わせた順位です。', allNote: 'これまでの最高記録です。4つの場所を合わせた順位です。', exNote: '今は確認用のサンプル名です。', close: '閉じる', open: 'ランキングをすべて見る', place: '場所を選ぶ', canvas: '一人称の水切りゲーム画面',
+    name: 'ランキングに表示する名前', save: '名前を変更', saved: '保存しました', fine: '名前とゲーム記録だけを保存します。削除のご依頼は contact@everpinej.com', me: (r, a) => `今週 ${r}位` + (a ? `、全期間 ${a}位` : ''), next: (w, k) => `次の相手 ${w} ${k}回`, over: w => `${w}さんを超えました`, top: '1位の記録を超えました！',
+    err: { name: '文字と数字で2〜14文字にしてください', bad: '別の名前にしてください', taken: 'その名前は使われています', wait: '少し待ってからもう一度お試しください', net: '記録を送信できませんでした。次に投げたとき再送します。', nameNet: '接続が不安定です。もう一度押してください。' },
+    auto: [['ねむい', 'すばやい', 'のんびり', '勇敢な', 'はにかむ', 'きらめく', 'はらぺこ', 'ごきげん', '静かな', 'おどける'], ['カワウソ', '小石', 'カワセミ', 'カエル', '錦鯉', 'イルカ', '鶴', 'カメ', 'しずく', 'カモ']], sep: '' } };
+const saved = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch { return null } };
+let lang = 'ko'; { let q = null; try { q = new URLSearchParams(location.search).get('lang') } catch { } const v = STR[q] ? q : saved('mulsu_lang'); if (STR[v]) lang = v } let L = STR[lang];
+const pname = id => L[id][0]; let sayFn = null, rkFn = null;
+const paintSay = () => { if (!sayFn) return; const [a, b = ''] = sayFn(); $('msg').replaceChildren(Object.assign(document.createElement('b'), { textContent: a }), Object.assign(document.createElement('small'), { textContent: b })) };
+const setRk = f => { rkFn = f; $('rk').textContent = f ? f() : '' };
+function applyLang(v) {
+  if (v) { lang = v; saved('mulsu_lang', v) } L = STR[lang]; document.documentElement.lang = { zh: 'zh-Hans' }[lang] || lang; document.title = L.title; $('lang').value = lang; for (const e of document.querySelectorAll('[data-t]')) e.textContent = L[e.dataset.t];
+  $('c').setAttribute('aria-label', L.canvas); $('places').setAttribute('aria-label', L.place); $('rankbtn').setAttribute('aria-label', L.open); for (const b of $('places').children) b.textContent = pname(b.dataset.p); if (!v) return;
+  $('snd').textContent = soundOn ? L.on : L.off; $('again').textContent = mode === 'done' ? L.more : L.other; for (const f of [$('join'), $('rename')]) f.querySelector('output').textContent = ''; $('nx').textContent = ''; paintSay(); setRk(rkFn); renderRank();
+}
+$('lang').onchange = e => { applyLang(e.target.value); canvas.focus() }; applyLang();
+
+/* ───────── 렌더러 ───────── */
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.88;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(58, 1, 0.03, 900);
+scene.add(cam);
+/* ───────── 장소별 설정 ───────── */
+const PLACES = {
+  river: { az: -0.30, el: 0.235, exp: 0.88, sun: [0xffc583, 5.2], hemi: [0xb9cbe0, 0x6a5540, 1.15], env: [[1, .74, .5], [.33, .46, .66], [.16, .13, .09], [2, 1.2, .5]], side: [.42, .46, .52],
+    body: [.036, .063, .048], absorb: [1.55, 1.05, 1.35], amp: 1, swell: 0, rain: 0, wet: 0.045, haze: [.84, .62, .42], hz: .16, ground: [1, 1, 1], moss: 0, stone: c => c },
+  sea: { az: -0.62, el: 0.70, exp: 0.80, sun: [0xfff0d8, 4.6], hemi: [0xa9cdf2, 0x5a564e, 1.5], env: [[.75, .86, .95], [.16, .34, .68], [.12, .12, .12], [2, 1.9, 1.6]], side: [.55, .70, .86],
+    body: [.012, .150, .175], absorb: [1.7, .42, .40], amp: 1.25, swell: 0.075, rain: 0, wet: 0.13, haze: [.50, .68, .82], hz: .5, ground: [.52, .54, .58], moss: 0,
+    stone: (c, r) => r < 0.8 ? c.lerp(new THREE.Color(.075, .078, .085), 0.82) : c.multiplyScalar(0.8) },
+  forest: { az: -0.35, el: 1.0, exp: 0.95, sun: [0xc4d2d4, 0.55], hemi: [0xb4c4c8, 0x3c4438, 2.1], env: [[.62, .68, .68], [.50, .56, .58], [.07, .09, .06], [.1, .1, .1]], side: [.20, .25, .23],
+    body: [.022, .040, .030], absorb: [1.8, 1.3, 1.6], amp: 0.42, swell: 0, rain: 1, wet: 9, haze: [.42, .48, .47], hz: .42, ground: [.74, .76, .66], moss: 1, stone: c => c.multiply(new THREE.Color(.80, .86, .82)) },
+  pond: { az: 0.30, el: 0.30, exp: 0.95, sun: [0xffe0a8, 4.4], hemi: [0xbfd4d8, 0x5c5a38, 1.35], env: [[.95, .85, .62], [.40, .54, .66], [.10, .13, .06], [1.8, 1.3, .6]], side: [.16, .21, .11],
+    body: [.030, .052, .022], absorb: [2.1, 1.5, 2.3], amp: 0.22, swell: 0, rain: 0, wet: 0.035, haze: [.80, .78, .58], hz: .10, ground: [.86, .84, .66], moss: 0.8, stone: c => c.multiply(new THREE.Color(1.0, .95, .82)) },
+};
+let P0 = PLACES.river, place = 'river';
+const PANO_COMMON = `
+float h1(vec2 p){p=fract(p*vec2(.1031,.1137));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float F(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*N(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
+`;
+const PANO_SRC = {
+  sea: `void main(){
+ float az=(u.x-.5)*140., el=50.*u.y*u.y; vec2 q=vec2(az,el); float sd=length((q-S)*vec2(.8,1.));
+ vec3 sky=mix(vec3(.60,.78,.93),vec3(.10,.27,.62),smoothstep(-3.,34.,el)); sky+=vec3(.9,.85,.7)*exp(-sd/11.)*.8; sky+=vec3(60.,56.,46.)*smoothstep(.95,.6,sd)+vec3(4.,3.7,3.)*exp(-sd*.8);
+ vec3 col=sky;
+ for(int i=0;i<3;i++){float f=float(i); vec2 p=vec2(az*(.052-.010*f)+f*31.+3.,el*(.17-.035*f)+f*7.); vec2 w=vec2(F(p*1.7+3.),F(p*1.7+11.))-.5; p+=w*.55;
+  float base=1.6+f*7.5, up=smoothstep(base-.5,base+1.6,el)*smoothstep(base+13.,base+4.,el); float d=F(p)+.16*up-.12; float m=smoothstep(.52,.66,d)*up;
+  float d2=F(p+normalize(S-q)*vec2(.05,.13)*1.6)+.16*up-.12; float li=clamp((d-d2)*4.5+.55,0.,1.); li*=.65+.35*smoothstep(base,base+5.,el);
+  vec3 c=mix(vec3(.50,.60,.74),vec3(1.35,1.31,1.24),li); c=mix(c,vec3(.72,.84,.94),.45*exp(-el*.22)); col=mix(col,c,m*.94);}
+ float ci=smoothstep(.5,.85,F(vec2(az*.05+el*.03,el*.35+9.)))*smoothstep(14.,26.,el); col=mix(col,vec3(1.,1.02,1.05),ci*.35);
+ float x=az-13.; float H=2.5*exp(-x*x/11.)-.42*exp(-(x+.2)*(x+.2)/.5)+.62*exp(-pow((x-4.)/4.6,2.))+.42*exp(-pow((x+5.)/3.4,2.))-.10; H+=(F(vec2(az*1.6,2.))-.5)*.30*smoothstep(0.,.4,H)+(N(vec2(az*16.,1.))-.5)*.05;
+ float m=smoothstep(-.02,.02,H-el); if(m>0.){ float t=F(q*vec2(1.6,3.2)),t2=F(q*vec2(1.6,3.2)+vec2(-.18,.3)); vec3 g=mix(vec3(.085,.15,.075),vec3(.30,.38,.16),clamp((t-t2)*2.4+.45,0.,1.)); g=mix(vec3(.10,.10,.105),g,smoothstep(.10,.26,el+(t-.5)*.2)); col=mix(col,mix(g,vec3(.52,.68,.84),.46),m);}
+ float H2=.85*smoothstep(-34.,-62.,az)*(.5+F(vec2(az*.14,5.)))+(F(vec2(az*.9,3.))-.5)*.2*smoothstep(-34.,-44.,az); float m2=smoothstep(-.02,.02,H2-el); col=mix(col,mix(vec3(.12,.19,.14),vec3(.55,.71,.87),.66),m2);
+ float H3=.62*exp(-pow((az+17.)/7.,2.))-.12+(F(vec2(az*.7,8.))-.5)*.12; col=mix(col,vec3(.47,.63,.80),smoothstep(-.02,.02,H3-el)*.75);
+ gl_FragColor=vec4(col,1.);}`,
+  forest: `void main(){
+ float az=(u.x-.5)*140., el=50.*u.y*u.y; vec2 q=vec2(az,el);
+ vec3 mist=vec3(.50,.565,.565); vec3 col=mix(mist*1.06,vec3(.66,.72,.74),smoothstep(4.,40.,el)); col*=.82+.36*F(vec2(az*.03,el*.07)+F(q*.05)*1.4);
+ float R=9.5*(.6+.8*F(vec2(az*.028,1.)))+4.5; R+=(N(vec2(az*2.6,0.))-.5)*.9+(N(vec2(az*7.,4.))-.5)*.5; col=mix(col,mix(vec3(.10,.15,.12),mist,.80+.12*F(q*.13)),smoothstep(.1,-.1,el-R));
+ for(int r=0;r<6;r++){ float f=float(r), w1=3.7-.36*f, sh=f*.37, id=floor(az/w1+sh);
+  for(int j=-2;j<=2;j++){ float k=id+float(j); vec2 s=vec2(k,f*17.+2.); float cx=(k+.5-sh+(h1(s)-.5)*.95)*w1; float gr=F(vec2(cx*.05,f*3.+1.));
+   float h=(27.-3.5*f)*(.42+.72*gr)*(.72+.5*h1(s+5.)); float t=(h-el)/h; if(t<0.)continue; float x=az-cx+sin(el*.3+k)*.12;
+   float lay=el*(1.35+.16*f)+h1(s+9.)*6.+abs(x)*.75+.35*N(vec2(az*2.,k)); float br=fract(lay); float hw=(2.5+1.0*h1(s+3.))*(1.-.10*f)*pow(t,.86); hw*=.50+.42*br+.50*(N(vec2(az*2.6,el*4.)+k)-.5)+.55*(N(vec2(az*8.,el*10.+abs(x)*6.))-.5)+.45*(N(vec2(az*21.,el*26.+abs(x)*14.))-.5);
+   float a=smoothstep(.07,-.05,abs(x)-hw); a*=1.-.55*smoothstep(.55,.72,N(vec2(az*6.,el*8.)+k*3.))*smoothstep(.25,.9,abs(x)/max(hw,.01)); a=max(a,smoothstep(.03,.0,abs(x)-.09*t));
+   if(a>0.){ float n=F(vec2(az*4.,el*5.5+abs(x)*3.)+k)*.75+.32*N(vec2(az*19.,el*24.+abs(x)*12.)); vec3 c=mix(vec3(.018,.032,.022),vec3(.105,.155,.085),clamp(n*1.1-.2+.35*(br-.5)-.25*abs(x)/max(hw,.01),0.,1.));
+    float fg=clamp(.80-.145*f+.38*exp(-el*.22)*(.4+1.1*F(vec2(az*.07,el*.12+f)))*(1.-.10*f),0.,.95); col=mix(col,mix(c,mist*(.90-.03*f),fg),a);} } }
+ float b=1.25+1.5*F(vec2(az*.32,3.))+.6*(N(vec2(az*3.,5.))-.5)+.35*(N(vec2(az*12.,5.))-.5); float m=smoothstep(.06,-.06,el-b); float n=F(q*vec2(5.,7.)); vec3 bc=mix(vec3(.022,.036,.018),vec3(.13,.19,.065),clamp(n*1.5-.35+(el/b-.5)*.45,0.,1.)); col=mix(col,mix(bc,mist,.10),m);
+ float rk=.30+.42*smoothstep(.45,.75,N(vec2(az*.55,8.)))+.1*N(vec2(az*3.,2.)); col=mix(col,mix(vec3(.045,.05,.045),vec3(.17,.185,.17),F(q*vec2(3.,9.))),smoothstep(.05,-.05,el-rk));
+ col=mix(col,mist,.42*exp(-el*.55)*F(vec2(az*.06,el*.2)));
+ gl_FragColor=vec4(col,1.);}`,
+  pond: `void main(){
+ float az=(u.x-.5)*140., el=50.*u.y*u.y; vec2 q=vec2(az,el); float sd=length((q-S)*vec2(.95,1.)); float G=exp(-sd/24.);
+ vec3 col=mix(vec3(1.0,.86,.62),vec3(.34,.52,.70),smoothstep(6.,40.,el)); col+=vec3(1.5,1.05,.45)*G; col=mix(col,vec3(1.15,1.0,.82),.5*smoothstep(.45,.8,F(vec2(az*.04,el*.11)+F(q*.06))));
+ col+=vec3(50.,38.,20.)*smoothstep(1.,.6,sd)+vec3(4.,2.8,1.2)*exp(-sd*.8);
+ vec3 haze=mix(vec3(.62,.66,.52),vec3(1.5,1.12,.55),G);
+ float gap=1.-.62*exp(-pow((az-S.x)/9.,2.));
+ for(int r=0;r<5;r++){ float f=float(r), w1=9.5-1.55*f, sh=f*.41, id=floor(az/w1+sh);
+  for(int j=-2;j<=2;j++){ float k=id+float(j); vec2 s=vec2(k,f*13.+4.); float cx=(k+.5-sh+(h1(s)-.5)*.8)*w1; float ht=(27.-4.9*f)*(.55+.62*h1(s+7.))*mix(1.,gap,1.-.12*f), ry=ht*.50, rx=w1*(.56+.30*h1(s+3.));
+   float tw=.10+.05*h1(s+2.)*w1*.3; float tr=smoothstep(tw+.05,tw,abs(az-cx+sin(el*.4+k)*.25)-.02*(ht-el))*step(el,ht*.6); col=mix(col,mix(vec3(.055,.042,.028),haze*.5,.35-.07*f),tr);
+   vec2 e=vec2((az-cx)/rx,(el-(ht-ry))/ry); if(e.y<0.)e.y*=.92; float big=F(vec2(az,el)*(.34+.05*f)+k*3.7), lf=F(vec2(az,el)*(1.7+.2*f)+k*5.1), l2=N(vec2(az,el*1.1)*(9.+f)), l3=N(vec2(az*1.1,el)*23.);
+   float dd=length(e)+(big-.5)*1.25+(lf-.5)*.75+(l2-.5)*.28+(l3-.5)*.16; float m=smoothstep(1.0,.94,dd);
+   if(m>0.){ vec2 ts=normalize(S-q+.001); float b2=F((vec2(az,el)+ts*.8)*(.34+.05*f)+k*3.7), f2=F((vec2(az,el)+ts*.28)*(1.7+.2*f)+k*5.1); float li=clamp(.30+(big-b2)*2.6+(lf-f2)*1.9+(l2-.5)*.34+(l3-.5)*.22,0.,1.);
+    vec3 a=mix(vec3(.018,.034,.012),vec3(.20,.26,.055),li*li*1.25); a+=vec3(.55,.52,.10)*smoothstep(.62,1.,dd)*(.10+G*.95)*l2; a=mix(a,a*vec3(1.35,1.1,.7),step(.7,h1(s+11.))*.6);
+    a=mix(a,haze*.62,.36-.075*f); col=mix(col,a,m);} } }
+ for(int r=0;r<3;r++){ float f=float(r); float x=az*(7.+2.5*f)+f*9., id=floor(x); for(int j=-3;j<=3;j++){float k=id+float(j); float h=(3.5-.8*f)*(.35+.9*F(vec2(k*.031,f+2.)))*(.55+.6*h1(vec2(k,f))); float ln=(h1(vec2(k,f+5.))-.5)*3.4; float t=el/h; if(t>1.)continue; float d=abs(x-(k+.5)-ln*t*t)-.52*(1.-t); float m=smoothstep(.16,-.08,d); vec3 g=mix(vec3(.035,.055,.016),mix(vec3(.24,.28,.07),vec3(.42,.36,.15),h1(vec2(k,f+8.))),t*(.55+.45*h1(vec2(k,f+3.)))); g+=vec3(.35,.28,.06)*G*t; col=mix(col,g,m);} }
+ float mi=exp(-el*.42)*(.25+.75*F(vec2(az*.05+4.,el*.16))); col=mix(col,haze*.92,mi*.52); col=mix(col,vec3(.30,.31,.17),.55*smoothstep(.22,.0,el+.10*N(vec2(az*5.,1.))));
+ gl_FragColor=vec4(col,1.);}` };
+const sunDir = V3();
+const T = { value: 0 };
+
+/* ───────── 텍스처: 3D 노이즈, 물결 기울기 ───────── */
+const noise3 = (() => {
+  const n = 32, d = new Uint8Array(n ** 3 * 4); for (let i = 0; i < d.length; i++) d[i] = R() * 256;
+  const t = new THREE.Data3DTexture(d, n, n, n); t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping;
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
+})();
+const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); fsq.frustumCulled = false;
+function bake(w, h, frag, wrap, strips = 1) {
+  const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, depthBuffer: false, wrapS: wrap, wrapT: wrap, anisotropy: 8 });
+  const m = new THREE.ShaderMaterial({ vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'varying vec2 u;\n' + frag, depthTest: false });
+  fsq.material = m; renderer.setRenderTarget(rt); rt.scissorTest = true;
+  for (let i = 0; i < strips; i++) { rt.scissor.set(0, Math.floor(h * i / strips), w, Math.ceil(h / strips)); renderer.setRenderTarget(rt); renderer.render(fsq, fsCam); }
+  rt.scissorTest = false; renderer.setRenderTarget(null); m.dispose(); rt.texture.rt = rt; return rt.texture;
+}
+const waves = (() => {
+  let s = ''; for (let i = 0; i < 64; i++) { // 바람 방향에 쏠린 잔물결 스펙트럼 (타일 반복)
+    const k = 1.5 + 26 * R() ** 1.6, a = 0.5 + (R() + R() + R() - 1.5) * 1.7, x = Math.round(k * cos(a)), y = Math.round(k * sin(a)) || 1, kk = hypot(x, y);
+    s += `p=6.28318*(u.x*${x}.+u.y*${y}.)+${(R() * 6.28).toFixed(3)};s+=vec2(${x}.,${y}.)*cos(p)*${(0.36 / kk ** 1.25).toFixed(4)};`; }
+  return bake(512, 512, `void main(){vec2 s=vec2(0.);float p;${s}gl_FragColor=vec4(s*.25,dot(s,s)*.0625,1.);}`, THREE.RepeatWrapping);
+})();
+
+/* ───────── 하늘과 건너편 산: 한 번만 그려 두고 반사에도 같이 쓴다 ───────── */
+const PW = min(4096, renderer.capabilities.maxTextureSize), U = { pano: { value: null }, side: { value: V3() }, off: { value: 0.0128 }, far: { value: 130 }, swell: { value: 0 }, rain: { value: 0 }, amp: { value: 1 }, body: { value: V3() }, absorb: { value: V3() }, haze: { value: V3() }, hz: { value: 0 }, uWet: { value: 0.045 }, uG: { value: V3(1, 1, 1) }, uMoss: { value: 0 } };
+PANO_SRC.river = `void main(){
+ float az=(u.x-.5)*140., el=50.*u.y*u.y; 
+ vec2 q=vec2(az,el); float sd=length((q-S)*vec2(.97,1.));
+ vec3 d=vec3(sin(radians(az))*cos(radians(el)),sin(radians(el)),-cos(radians(az))*cos(radians(el)));
+ float g=exp(-sd/9.), G=exp(-sd/30.);
+ vec3 sky=mix(vec3(.92,.64,.42),vec3(.13,.25,.46),smoothstep(-3.,30.,el)); sky=mix(sky,vec3(1.30,.84,.42),G*.46); sky+=vec3(2.6,1.45,.55)*g*.55;
+ vec2 cp=d.xz/(d.y+.10); vec2 w=vec2(F(cp*.55+4.),F(cp*.55+19.)); float c=F(cp*vec2(.55,1.1)+w*1.5);
+ float c2=F(cp*vec2(.55,1.1)+w*1.5+vec2(.10,.16)); float cv=smoothstep(.50,.80,c)*smoothstep(1.,9.,el);
+ vec3 cc=mix(vec3(.72,.55,.50),vec3(1.5,1.12,.78),clamp((c-c2)*5.+.5,0.,1.))*(.72+G*1.1);
+ sky=mix(sky,cc,cv*.78); sky+=vec3(60.,42.,22.)*smoothstep(.95,.6,sd)+vec3(5.,3.2,1.5)*exp(-sd*1.1);
+ vec3 col=sky, haze=mix(vec3(.46,.45,.46),vec3(1.35,.82,.42),G);
+ float valley=1.-.62*exp(-pow((az-S.x-3.)/13.,2.));
+ for(int i=0;i<4;i++){ float f=float(i);
+  float H=(10.5-2.35*f)*(.42+1.05*F(vec2(az*(.035+.014*f)+f*17.3+2.,f)))*mix(1.,valley,.95-.12*f);
+  H+=(F(vec2(az*1.7,f*5.))-.5)*.5+(N(vec2(az*9.,f))-.5)*.10;
+  float m=smoothstep(-.03,.03,H-el);
+  if(m>0.){ vec2 r=vec2(az*1.1,el*2.0+az*.35); float t=F(r*(.5+.2*f)+f*9.)-F(r*(.5+.2*f)+f*9.+vec2(.22,-.12));
+   float can=F(vec2(az*6.,el*9.)+f*31.); float rim=exp(-(H-el)*3.);
+   vec3 fo=mix(vec3(.050,.062,.030),vec3(.20,.15,.055),clamp(.42+t*2.6+(can-.5)*.8,0.,1.)); fo+=vec3(.30,.18,.06)*rim*G;
+   float hz=.74-.17*f; hz=mix(hz,min(1.,hz+.16),exp(-el*.6)); col=mix(col,mix(fo,haze*(.62+.06*f),hz),m); } }
+ for(int r=0;r<5;r++){ float f=float(r), w1=1.35-.17*f, id=floor(az/w1+f*.37);
+  for(int j=-2;j<=2;j++){ float k=id+float(j); vec2 s=vec2(k,f*13.+1.); float cx=(k+.5-f*.37+(h1(s)-.5)*.9)*w1;
+   float grove=F(vec2(cx*.09,f+3.)); float ht=(3.5-.52*f)*(.35+1.1*grove)*(.75+.5*h1(s+7.)); float ry=ht*.44, rx=w1*(.5+.38*h1(s+3.));
+   vec2 e=vec2((az-cx)/rx,(el-(ht-ry))/ry); if(e.y<0.)e.y*=.35;
+   float lf=F(vec2(az,el)*7.+k*3.7), l2=N(vec2(az,el)*31.); float dd=length(e)+(lf-.5)*.75+(l2-.5)*.22; float m=smoothstep(1.02,.93,dd);
+   if(m>0.){ vec2 toS=normalize(S-q+.001); float li=dot(normalize(e+.001),toS)*length(e); float rm=smoothstep(.55,1.,dd)*max(0.,li);
+    vec3 a=mix(vec3(.030,.040,.016),vec3(.145,.135,.040),clamp(.32+li*.32+(lf-.5)*1.5+(l2-.5)*.35,0.,1.)); a=mix(a,a*vec3(1.9,1.05,.5),step(.80,h1(s+11.))*.6);
+    a+=vec3(.75,.46,.13)*rm*(.22+G*.9)*l2; a=mix(a,haze*.6,.24-.045*f); col=mix(col,a,m); } } }
+ float bk=.16+.12*F(vec2(az*.8,1.)); vec3 b=mix(vec3(.20,.17,.13),vec3(.40,.33,.24),N(vec2(az*14.,el*90.))*.7+.3*N(vec2(az*3.,2.))); col=mix(col,b*(1.+G*.5),smoothstep(bk+.03,bk-.03,el));
+ gl_FragColor=vec4(col,1.);}`;
+const bakePano = () => bake(PW, 1024, PANO_COMMON + `const vec2 S=vec2(${(P0.az * 57.2958).toFixed(2)},${(P0.el * 57.2958).toFixed(2)});` + PANO_SRC[place], THREE.ClampToEdgeWrapping, 16);
+const ENV = `uniform sampler2D pano;uniform vec3 side;
+vec3 envMapAt(vec3 d,float lod){float az=atan(d.x,-d.z)*57.29578,el=asin(clamp(d.y,-1.,1.))*57.29578;
+ vec3 c=textureLod(pano,vec2(az/140.+.5,sqrt(clamp(el,0.,50.)/50.)),lod).rgb; return mix(c,side,smoothstep(66.,85.,abs(az)));}`;
+const sky = new THREE.Mesh(new THREE.SphereGeometry(700, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { pano: U.pano, side: U.side, off: U.off },
+  vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `varying vec3 d;uniform float off;${ENV}void main(){vec3 n=normalize(d);n.y+=off;gl_FragColor=vec4(mix(vec3(.05,.055,.04),envMapAt(normalize(n),0.),smoothstep(-.06,-.035,n.y)),1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}` })); sky.renderOrder = -1; scene.add(sky);
+
+/* ───────── 빛 ───────── */
+const sun = new THREE.DirectionalLight(0xffc583, 5.2); sun.target.position.set(0, 0, 1.2); scene.add(sun, sun.target);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 1.9, bottom: -1.3, near: 5, far: 24 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.006;
+const hemi = new THREE.HemisphereLight(0xb9cbe0, 0x6a5540, 1.15); scene.add(hemi);
+const envU = { sd: { value: sunDir }, a: { value: V3() }, b: { value: V3() }, c: { value: V3() }, d: { value: V3() } }, envScene = new THREE.Scene(), pmrem = new THREE.PMREMGenerator(renderer); let envRT = null;
+envScene.add(new THREE.Mesh(new THREE.SphereGeometry(10, 24, 12), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: envU, vertexShader: 'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'varying vec3 v;uniform vec3 sd,a,b,c,d;void main(){vec3 n=normalize(v);float s=max(0.,dot(n,sd));vec3 k=n.y>0.?mix(a,b,smoothstep(0.,.6,n.y)):c;gl_FragColor=vec4(k+d*pow(s,6.),1.);}' })));
+scene.environmentIntensity = 0.55;
+
+/* 게임 화면과 랭킹 서버가 똑같이 쓰는 물리. 고치면 서버도 다시 올려야 합니다. */
+const simShore = x => 0.16 * Math.sin(x * 0.9 + 0.6) + 0.10 * Math.sin(x * 2.3) - 6 * (1 - Math.exp(-x * x * 0.008));
+const simGround = (x, z) => { const d = z - simShore(x); return d > 0 ? 0.105 * d + 0.02 * Math.sin(x * 1.3 + z * 2) * Math.min(1, d) : -1.3 * (1 - Math.exp(d * 0.1)) };
+const simSwell = (a, x, z, t) => a ? a * Math.exp(z / 90) * (0.6 * Math.sin(0.62 * z - 1.2 * t + 0.5 * Math.sin(0.21 * x)) + 0.4 * Math.sin(1.13 * z + 0.3 * x - 1.7 * t)) : 0;
+const SIM_PLACES = { river: { far: 130, swell: 0 }, sea: { far: 1e4, swell: 0.075 }, forest: { far: 62, swell: 0 }, pond: { far: 32, swell: 0 } };
+const SIM_H = 0.0005;
+function simRnd(a) { return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+// q: {place, sx,sy,sz 돌 반지름(m), x,y,z 놓은 자리, V, yaw, pitch, seed, t0 파도 시각}
+function simStart(q) {
+  const P = SIM_PLACES[q.place], rnd = simRnd(q.seed), m = 4 / 3 * Math.PI * q.sx * q.sy * q.sz * 2650, c = Math.cos(q.pitch);
+  return { m, a: (q.sx + q.sz) / 2, flat: q.sy / q.sx, x: q.x, y: q.y, z: q.z, x0: q.x, z0: q.z, vx: Math.sin(q.yaw) * q.V * c, vy: q.V * Math.sin(q.pitch), vz: -Math.cos(q.yaw) * q.V * c, beta: 0.27 + (rnd() - 0.5) * 0.10, spin: q.V * 2.6 + 6, n: 0, t: 0, rnd, P, t0w: q.t0 };
+}
+function simStep(s, ev) { // 물수제비: 기울어진 원판이 수면에서 받는 양력 (Bocquet 2003 모델)
+  const G = 9.81, RHO = 1000, vh = Math.hypot(s.vx, s.vz), V = Math.hypot(vh, s.vy) + 1e-6;
+  const kd = 0.5 * 1.2 * 0.35 * Math.PI * s.a * s.a * 0.4 / s.m; let ax = -kd * V * s.vx, ay = -G - kd * V * s.vy, az = -kd * V * s.vz;
+  const sb = s.sb ??= Math.sin(s.beta), wl = simSwell(s.P.swell, s.x, s.z, s.t0w + s.t), low = s.y - wl - s.a * sb, h = low > 0.03 ? 0.002 : SIM_H; // 공중에서는 성큼성큼, 물에서는 촘촘하게
+  if (low < 0) {
+    if (!s.wet) { s.wet = 1; s.inA = Math.atan2(-s.vy, vh); if (s.first === undefined) s.first = s.inA; ev('hit', s) }
+    const l = Math.min(2 * s.a, -low / sb), c = 1 - l / s.a, th = Math.acos(Math.max(-1, Math.min(1, c))), S = s.a * s.a * (th - Math.sin(th) * Math.cos(th));
+    const round = Math.max(0, Math.min(1, (s.flat - 0.22) / 0.5)), Cl = 1.15 * (1 - 0.8 * round), Cf = 0.10 + 0.25 * round;
+    const steep = Math.max(0, 1 - Math.pow(Math.max(0, s.inA) / 0.8, 3)); // 가파르면 파고든다
+    const F = 0.5 * RHO * V * V * S / s.m * (s.vy > 0 ? 0.6 : 1), L = F * Cl * steep * Math.cos(s.beta), D = F * (Cl * Math.sin(s.beta) + Cf), ux = s.vx / (vh + 1e-6), uz = s.vz / (vh + 1e-6);
+    ax -= D * ux; az -= D * uz; ay += L;
+    const curve = s.spin * 0.0024 * L / (V + 2); ax -= uz * curve; az += ux * curve; // 느려질수록 옆으로 휜다
+    if (s.y - wl < -s.a * 0.9 || vh < 1.1) { s.sunk = 1; ev('sink', s); return }
+  } else if (s.wet) {
+    s.wet = 0;
+    if (s.vy >= 0.12) { s.n++; ev('skip', s); s.spin *= 0.94; s.sb = undefined; s.beta = Math.max(0.13, s.beta + (s.rnd() + s.rnd() - 1) * 0.05 * (1 + 4.8 * Math.max(0, s.flat - 0.25)) * (55 / (s.spin + 18)) + 0.004) }
+  }
+  s.vx += ax * h; s.vy += ay * h; s.vz += az * h; s.x += s.vx * h; s.y += s.vy * h; s.z += s.vz * h; s.t += h;
+  if (Math.hypot(s.x, s.z - 2.15) > s.P.far - 0.4) { s.sunk = 1; s.cross = true; ev('cross', s) }
+  else if (s.z > -6 && s.z > simShore(s.x) + (s.P.swell ? 0.8 : 0) && s.y < simGround(s.x, s.z) + 0.01) { s.sunk = 1; ev('land', s) }
+}
+const simDist = s => Math.hypot(s.x - s.x0, s.z - s.z0);
+
+/* ───────── 지형 ───────── */
+const shore = simShore, ground = simGround;
+const SHORE = `float shoreZ(float x){return .16*sin(x*.9+.6)+.10*sin(x*2.3)-6.*(1.-exp(-x*x*.008));}`;
+const NOI = `uniform highp sampler3D noi;uniform sampler2D wav;uniform float uT,uWet,uMoss;uniform vec3 uG;varying vec3 vL;varying vec3 vW;varying float vSd;
+float n3(vec3 p){return texture(noi,p/32.).r;}
+float nh(vec3 p){return textureLod(noi,(floor(p)+.5)/32.,0.).r;}
+vec3 wetten(vec3 c,vec3 w,out float wet){wet=smoothstep(uWet,uWet-.041,w.y+(n3(w*40.)-.5)*.03);return c*mix(1.,.42,wet);}
+float caust(vec3 w){if(w.y>0.)return 1.;vec2 a=texture2D(wav,w.xz/1.1+uT*vec2(.02,.035)).xy,b=texture2D(wav,w.zx/.8-uT*.03).xy;return .72+1.5*pow(max(0.,1.-3.2*length(a+b)),3.)*smoothstep(0.,-.05,w.y);}`;
+function dress(mat, color, extra = '') { // 표준 재질에 돌 무늬·젖음·물그림자를 더한다
+  mat.onBeforeCompile = s => {
+    s.uniforms.noi = { value: noise3 }; s.uniforms.wav = { value: waves }; s.uniforms.uT = T; s.uniforms.uWet = U.uWet; s.uniforms.uMoss = U.uMoss; s.uniforms.uG = U.uG;
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+varying vec3 vL;varying vec3 vW;varying float vSd;
+#ifdef USE_INSTANCING
+attribute float sd;
+#else
+uniform float sd1;uniform vec3 scl;
+#endif`).replace('#include <project_vertex>', `#include <project_vertex>
+#ifdef USE_INSTANCING
+vSd=sd;vL=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vW=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
+#else
+vSd=sd1;vL=position*scl;vW=(modelMatrix*vec4(position,1.)).xyz;
+#endif`);
+    s.uniforms.sd1 = mat.userData.sd ??= { value: 0 }; s.uniforms.scl = mat.userData.scl ??= { value: V3(1, 1, 1) };
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + NOI + extra)
+      .replace('#include <color_fragment>', '#include <color_fragment>\n float wet=0.;float rgh=0.;vec3 bmp=vec3(0.);\n' + color)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(clamp(roughness+rgh,.05,1.),.16,wet*.85*smoothstep(-.03,0.,vW.y));')
+      .replace('#include <normal_fragment_maps>', 'normal=normalize(normal+bmp);');
+  }; return mat;
+}
+const PEB = `vec3 P=vL+vSd*17.; float ty=fract(vSd*7.31);
+ float a=n3(P*90.),b=n3(P*260.+5.),c=n3(P*900.),d=n3(P*1900.);
+ vec3 k=diffuseColor.rgb*(.62+.52*a+.28*b);
+ if(ty<.45){ k*=.72+.55*c; k=mix(k,k*.32,smoothstep(.70,.80,d)); k=mix(k,k*1.7+.05,smoothstep(.74,.84,n3(P*1500.+9.))); }
+ else if(ty<.72){ float s=sin((P.y*1.6+P.x*.35)*420.+a*7.+b*2.); k*=.93+.09*s; }
+ else k*=.88+.25*c;
+ if(fract(vSd*3.77)>.76){ float v=abs(dot(P,normalize(vec3(.5,.9,.3)))*70.+a*1.6-floor(vSd*3.)); k=mix(k,vec3(.62,.58,.52),smoothstep(.16,.05,abs(fract(v*.33)-.5)*1.4)*.8); }
+ k=mix(k,k*vec3(1.12,.92,.68),smoothstep(.55,.8,n3(P*45.+3.))*.6);
+ vec3 dust=vec3(.40,.35,.28); k=mix(k,dust,.10*smoothstep(.45,.7,n3(P*150.)));
+ float fw=length(fwidth(vL)); float dt=smoothstep(.0014,.0003,fw);
+ bmp=(vec3(n3(P*700.),n3(P*700.+7.),n3(P*700.+13.))-.5)*.34*dt+(vec3(n3(P*170.),n3(P*170.+7.),n3(P*170.+13.))-.5)*.10; rgh=(c-.5)*.25;
+ #ifdef HELD
+ wet=.08; k*=.70+.42*n3(P*1300.+3.)+.24*n3(P*2600.); bmp*=1.7;
+ #else
+ float big=smoothstep(.07,.13,length(vL)); if(uMoss>0.&&big>0.){float mo=smoothstep(.40,.60,n3(P*30.)*.6+n3(P*130.)*.3+clamp(vL.y*2.2,-.3,.3)+.02)*uMoss*big; k=mix(k,mix(vec3(.045,.075,.018),vec3(.15,.20,.045),n3(P*500.)),mo); bmp+=(vec3(n3(P*900.),n3(P*900.+7.),n3(P*900.+13.))-.5)*.7*mo;}
+ k=wetten(k,vW,wet); k*=caust(vW);
+ #endif
+ diffuseColor.rgb=k;`;
+const groundMat = dress(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92 }), `
+ vec3 P=vW; float fw=length(fwidth(vW.xz)); vec3 k=mix(vec3(.21,.17,.125),vec3(.34,.285,.215),n3(P*60.)*.6+n3(P*7.)*.5); k*=.7+.6*n3(P*700.);
+ float ao=1.;
+ for(int o=0;o<2;o++){ float sc=o==0?46.:95.; float vis=smoothstep(.9/sc,.18/sc,fw); vec2 q=P.xz*sc,i=floor(q); float m1=9.;vec2 mc,mr;
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=i+vec2(x,y);vec3 gi=vec3(g,floor(g.x/32.)*5.+floor(g.y/32.)*11.);vec2 h=.1+.8*vec2(nh(gi),nh(gi+vec3(9.,3.,7.)));vec2 r=g+h-q;float l=dot(r,r);if(l<m1){m1=l;mc=g;mr=r;}}
+  float rad=.34+.12*nh(vec3(mc,3.+floor(mc.x/32.))); float in1=smoothstep(rad,rad-.10,sqrt(m1)); vec3 pc=mix(vec3(.20,.19,.18),vec3(.50,.45,.38),nh(vec3(mc.yx,5.+floor(mc.y/32.)))); pc=mix(pc,vec3(.36,.24,.17),step(.7,nh(vec3(mc,19.+floor(mc.x/32.)))));
+  k=mix(k*mix(1.,.62,vis),pc*(.8+.4*n3(P*500.)),in1*vis); vec3 wn=vec3(-mr.x,0.,-mr.y)*2.0; bmp=mix(bmp,(viewMatrix*vec4(wn,0.)).xyz,in1*vis); if(in1*vis>.5)break; }
+ k=mix(k,vec3(.30,.26,.21)*(.6+.8*n3(P*24.)),smoothstep(.006,.03,fw));
+ k*=uG; k=wetten(k,vW,wet); k*=caust(vW); diffuseColor.rgb=k*.9;`);
+{ const g = new THREE.PlaneGeometry(1, 1, 220, 130), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { let u = p.getX(i) * 2, v = p.getY(i) + 0.5; const x = 60 * u * abs(u) ** 1.6 + 2 * u, z = 7 - 30 * v ** 1.8 + 8 * (1 - v) ** 3; p.setXYZ(i, x, ground(x, z), z); }
+  g.computeVertexNormals(); const m = new THREE.Mesh(g, groundMat); m.receiveShadow = true; scene.add(m); }
+
+/* ───────── 조약돌 ───────── */
+function vnoise() { const t = Array.from({ length: 4096 }, R); return (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), f = x - i, g = y - j, h = z - k, s = v => v * v * (3 - 2 * v), q = (a, b, c) => t[((a & 15) << 8) | ((b & 15) << 4) | (c & 15)]; const X = s(f), Y = s(g), Z = s(h);
+  return lerp(lerp(lerp(q(i, j, k), q(i + 1, j, k), X), lerp(q(i, j + 1, k), q(i + 1, j + 1, k), X), Y), lerp(lerp(q(i, j, k + 1), q(i + 1, j, k + 1), X), lerp(q(i, j + 1, k + 1), q(i + 1, j + 1, k + 1), X), Y), Z) } }
+const vn = vnoise();
+function pebbleGeo(det, sd, rough = 0.34) {
+  const g0 = new THREE.IcosahedronGeometry(1, det), a = g0.attributes.position, map = new Map(), pos = [], idx = [];
+  for (let i = 0; i < a.count; i++) { const k = [a.getX(i), a.getY(i), a.getZ(i)].map(v => Math.round(v * 5e3)).join(); let j = map.get(k); if (j === undefined) { j = pos.length / 3; map.set(k, j); pos.push(a.getX(i), a.getY(i), a.getZ(i)) } idx.push(j) }
+  for (let i = 0; i < pos.length; i += 3) { let [x, y, z] = pos.slice(i, i + 3); const r = 1 + rough * (vn(x * 1.1 + sd * 9, y * 1.1 + 5, z * 1.1) - 0.5) * 1.5 + rough * 0.4 * (vn(x * 2.6 + sd, y * 2.6, z * 2.6) - 0.5);
+    const p = 2.5, q = (abs(x) ** p + abs(y) ** p + abs(z) ** p) ** (-1 / p); const e = lerp(1, q, 0.7) * r; pos[i] = x * e; pos[i + 1] = y * e; pos[i + 2] = z * e }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const PAL = [[.36, .35, .34], [.27, .27, .28], [.15, .15, .16], [.45, .41, .35], [.52, .47, .40], [.34, .27, .22], [.66, .63, .57], [.40, .30, .24], [.28, .30, .28], [.38, .37, .35]];
+const pebMat = dress(new THREE.MeshStandardMaterial({ roughness: 0.68 }), PEB);
+const NV = 5, buckets = {}, grid = new Map(), big = [];
+const cell = (x, z) => Math.floor(x / 0.16) + ',' + Math.floor(z / 0.16);
+function hits(x, z, r) { const i = Math.floor(x / 0.16), j = Math.floor(z / 0.16); for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (const o of grid.get((i + a) + ',' + (j + b)) || []) if (hypot(o.x - x, o.z - z) < (o.r + r) * 0.88) return true; return false }
+function put(det, x, z, r, o = {}) {
+  const v = Math.floor(R() * NV), sd = R(), flat = o.flat ?? (R() < 0.42 ? 0.2 + R() * 0.16 : 0.36 + R() * 0.42), el = 0.78 + R() * 0.3, c = PAL[Math.floor(R() * PAL.length)], b = 0.8 + R() * 0.4;
+  const t = r * flat, s = { x, z, r, t, flat, det, v, sd, rn: R(), scale: V3(r, t, r * el), col: new THREE.Color(c[0] * b, c[1] * b, c[2] * b), a: r * (1 + el) / 2 };
+  s.y = ground(x, z) + t * (o.sink ?? (0.25 + R() * 0.5)); s.q = new THREE.Quaternion().setFromEuler(new THREE.Euler((R() - 0.5) * 0.34, R() * 6.28, (R() - 0.5) * 0.34));
+  (buckets[det + '_' + v] ??= []).push(s); if (r > 0.018) { const k = cell(x, z); grid.has(k) ? grid.get(k).push(s) : grid.set(k, [s]) } return s;
+}
+for (let i = 0; i < 26; i++) { const sg = R() < 0.5 ? -1 : 1, x = sg * (2.3 + R() * 9), z = shore(x) + R() * 2.6 - 0.7, r = 0.12 + R() * 0.22 * min(1.6, abs(x) / 3); if (!hits(x, z, r)) put(4, x, z, r, { flat: 0.5 + R() * 0.3, sink: 0.15 }) }
+for (let i = 0, n = 0; i < 9000 && n < 520; i++) { const x = (R() * 2 - 1) * 2.3, z = -0.5 + R() * 3.6, r = 0.026 + R() ** 1.7 * 0.05; if (!hits(x, z, r)) { big.push(put(3, x, z, r)); n++ } }
+for (let i = 0, n = 0; i < 16000 && n < 2300; i++) { const w = R() < 0.55, x = (R() * 2 - 1) * (w ? 2.8 : 13), z = shore(x) + (w ? -1.3 + R() * 4.6 : -0.6 + R() * 4), r = w ? 0.015 + R() * 0.02 : 0.03 + R() * 0.07; if (!hits(x, z, r)) { put(2, x, z, r); n++ } }
+for (let i = 0; i < 7500; i++) { const x = (R() * 2 - 1) * 2.7, z = -0.9 + R() * 4, r = 0.006 + R() * 0.010; put(1, x, z, r, { sink: 0.6 }) }
+const geos = {}, meshes = [], M = new THREE.Matrix4();
+for (const k in buckets) { const [d, v] = k.split('_').map(Number), L = buckets[k], g = geos[k] = pebbleGeo(d === 4 ? 5 : d, v + 1, d === 4 ? 0.7 : 0.34).clone(); g.setAttribute('sd', new THREE.InstancedBufferAttribute(new Float32Array(L.map(s => s.sd)), 1));
+  const m = new THREE.InstancedMesh(g, pebMat, L.length); L.forEach((s, i) => { s.mesh = m; s.i = i; s.col0 = s.col.clone(); m.setMatrixAt(i, M.compose(V3(s.x, s.y, s.z), s.q, s.scale)); m.setColorAt(i, s.col) }); m.castShadow = d > 1; m.receiveShadow = true; m.userData.L = L; m.frustumCulled = false; scene.add(m); meshes.push(m) }
+const pickMeshes = meshes.filter(m => m.userData.L[0].det === 3);
+const showInst = (s, on) => { s.mesh.setMatrixAt(s.i, on ? M.compose(V3(s.x, s.y, s.z), s.q, s.scale) : M.makeScale(0, 0, 0)); s.mesh.instanceMatrix.needsUpdate = true; renderer.shadowMap.needsUpdate = true };
+const tintInst = (s, k) => { s.mesh.setColorAt(s.i, s.col.clone().multiplyScalar(k)); s.mesh.instanceColor.needsUpdate = true };
+
+/* ───────── 장소마다 다른 풀과 연잎 ───────── */
+const flora = {};
+function reeds(clumps, o) { const G0 = new THREE.Group(); const pos = [], nor = [], col = [], ix = []; const strip = (p, w, c0, c1, tw) => { const b = pos.length / 3; p.forEach((q, i) => { const t = i / (p.length - 1), ww = w * (1 - t) ** 0.6 + 0.0006; for (const s of [-1, 1]) { pos.push(q.x + s * ww * cos(tw), q.y, q.z + s * ww * sin(tw)); nor.push(0, 0.5, 0.85); const c = c0.map((v, k) => lerp(v, c1[k], t)); col.push(...c) } if (i) { const j = b + i * 2; ix.push(j - 2, j - 1, j, j - 1, j + 1, j) } }) };
+  const clump = (cx, cz, n, H) => { for (let i = 0; i < n; i++) { const a = R() * 6.28, r = sqrt(R()) * 0.42, x = cx + cos(a) * r, z = cz + sin(a) * r, y = ground(x, z), h = H * (0.6 + R() * 0.55), ln = 0.15 + R() * 0.5, d = a + (R() - 0.5), plume = R() < o.plume, P = [];
+      for (let k = 0; k <= 7; k++) { const t = k / 7, bend = ln * h * t * t * (plume ? 0.35 : 1); P.push(V3(x + cos(d) * bend, y + h * (plume ? 1.18 : 1) * (t - (plume ? 0.04 : 0.32) * ln * t * t * t * 1.6), z + sin(d) * bend)) }
+      strip(P, plume ? 0.003 : 0.0065, o.c0, plume ? o.cp : o.c1, d + 1.57 + R());
+      if (plume && o.cat) { const e = P[6].clone(), b = P[5].clone().lerp(e, 0.1); for (const th of [0, 1.05, 2.1]) strip([b, b.clone().lerp(e, 0.02), b.clone().lerp(e, 0.5), b.clone().lerp(e, 0.98), e].map((q, i) => q), 0.017, [.16, .085, .04], [.12, .06, .03], th) } else if (plume) { const e = P[7], b = P[6], dr = e.clone().sub(b).normalize(); for (let k = 0; k < 34; k++) { const u = R(), o = b.clone().lerp(e, u * 1.9), th = R() * 6.28, l = 0.05 + 0.09 * (1 - u * 0.6), dv = V3(cos(th) * 0.42 + 0.25, 0.75, sin(th) * 0.42).normalize(); strip([o, o.clone().addScaledVector(dv, l * 0.5), o.clone().addScaledVector(dv, l).add(V3(0.012, -0.012, 0))], 0.0021, [.70, .58, .42], [1.1, .92, .70], th) } } } };
+  for (const c of clumps) clump(...c);
+  const g = new THREE.BufferGeometry(); for (const [n, a] of [['position', pos], ['normal', nor], ['color', col]]) g.setAttribute(n, new THREE.Float32BufferAttribute(a, 3)); g.setIndex(ix);
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.8 });
+  m.onBeforeCompile = s => { s.uniforms.uT = T; s.uniforms.sdir = { value: sunDir }; s.vertexShader = 'uniform float uT;varying vec3 wP;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat hh=max(0.,position.y-.1);transformed.x+=hh*hh*(.035*sin(uT*1.1+position.x*1.3)+.012*sin(uT*2.9+position.z*7.+position.x*5.));wP=transformed;');
+    s.fragmentShader = 'uniform vec3 sdir;varying vec3 wP;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>', 'float bk=pow(max(0.,dot(normalize(wP-cameraPosition),sdir)),3.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.4,1.,.6)*(.04+bk*.75);') };
+  G0.add(new THREE.Mesh(g, m)); G0.visible = false; scene.add(G0); return G0 }
+
+const RC = [[-2.95, -1.5, 150, 1.25],[-3.8, -1.9, 230, 1.6],[-5.0, -2.4, 240, 1.75],[-6.8, -3.2, 240, 1.8],[-9.5, -4.4, 240, 1.9],[-12.5, -5.4, 240, 1.9],[4.3, -2.6, 170, 1.4],[5.5, -3.0, 230, 1.7],[7.6, -3.8, 240, 1.8],[11, -5, 240, 1.9]];
+const makeFlora = { river: () => reeds(RC, { plume: 0.2, c0: [.13, .12, .06], cp: [.38, .31, .19], c1: [.40, .32, .16] }), sea: () => new THREE.Group(),
+  forest: () => reeds([[-3.0, -1.1, 260, 0.62], [-3.7, -1.6, 300, 0.85], [-5.1, -2.0, 300, 0.95], [-7, -3, 300, 1.05], [-9.8, -4.2, 300, 1.1], [3.7, -1.7, 240, 0.7], [4.7, -2.2, 300, 0.9], [6.6, -3.0, 300, 1.05], [9.5, -4.3, 300, 1.1]], { plume: 0, c0: [.018, .035, .014], c1: [.085, .16, .040] }),
+  pond: () => { const g = reeds([[-3.0, -1.5, 170, 1.15], [-3.9, -2.0, 240, 1.45], [-5.2, -2.6, 260, 1.6], [-7.2, -3.6, 260, 1.7], [-10, -4.8, 260, 1.8], [4.4, -2.4, 200, 1.3], [5.7, -3.1, 250, 1.6], [8, -4.1, 260, 1.7]], { plume: 0.09, cat: true, c0: [.030, .055, .018], cp: [.13, .20, .055], c1: [.20, .29, .075] });
+    const pad = (() => { const p = [0, 0, 0], c = [.10, .17, .04], ix = [], n = 40; for (let ring = 1; ring <= 4; ring++) for (let i = 0; i <= n; i++) { const a = 0.16 + i / n * 5.96, r = ring / 4 * (1 + 0.02 * sin(a * 9)), v = 0.5 + 0.5 * cos(a * 14); p.push(cos(a) * r, 0.012 * r * r + 0.02 * r ** 8 * (0.6 + 0.5 * sin(a * 3)), sin(a) * r); const k = (ring === 4 ? 0.85 : 1) * (0.85 + 0.25 * v); c.push(.115 * k, .195 * k, .045 * k); if (i) { const o = 1 + (ring - 1) * (n + 1) + i; ring === 1 ? ix.push(0, o, o - 1) : ix.push(o - n - 2, o, o - 1, o - n - 2, o - n - 1, o) } } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); q.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); q.setIndex(ix); q.computeVertexNormals(); return q })();
+    const L = []; const spot = (cx, cz, n, w) => { for (let i = 0, t = 0; i < n && t < 900; t++) { const a = R() * 6.28, d = sqrt(R()) * w, x = cx + cos(a) * d * 1.5, z = cz + sin(a) * d, r = 0.07 + R() * 0.11; if (L.some(o => hypot(o[0] - x, o[1] - z) < (o[2] + r) * 0.93)) continue; L.push([x, z, r]); i++ } }; spot(-3.5, -4.6, 62, 1.35); spot(4.9, -6.4, 78, 1.7); spot(-7.5, -9.5, 70, 2.0); spot(9, -13, 60, 2.3); spot(-13, -18, 50, 2.6);
+    const m = new THREE.InstancedMesh(pad, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, side: THREE.DoubleSide }), L.length), C = new THREE.Color(); L.forEach(([x, z, r], i) => { m.setMatrixAt(i, new THREE.Matrix4().compose(V3(x, 0.004, z), new THREE.Quaternion().setFromEuler(new THREE.Euler((R() - 0.5) * 0.03, R() * 6.28, (R() - 0.5) * 0.03)), V3(r, r, r))); const k = 0.75 + R() * 0.5; m.setColorAt(i, R() < 0.1 ? C.setRGB(1.9, 1.2, .6) : C.setRGB(k, k, k * 0.9)) }); m.frustumCulled = false; g.add(m);
+    const pg = new THREE.SphereGeometry(1, 10, 8); pg.scale(0.30, 1, 0.09); pg.translate(0, 0.95, 0); { const p = pg.attributes.position, c = []; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 1.95; p.setZ(i, p.getZ(i) + 0.55 * y * y - 0.1); c.push(lerp(.95, .86, y), lerp(.80, .34, y), lerp(.72, .48, y)) } pg.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); pg.computeVertexNormals() }
+    const fl = L.filter(() => R() < 0.07), fm = new THREE.InstancedMesh(pg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, side: THREE.DoubleSide, emissive: 0x3a1820, emissiveIntensity: 0.5 }), fl.length * 17); let k = 0; fl.forEach(([x, z, r]) => { const sc = 0.030 + R() * 0.012; for (let i = 0; i < 17; i++) { const lay = i < 7 ? 0 : i < 13 ? 1 : 2, q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-[1.12, 0.74, 0.34][lay], (i * 0.9 + lay * 0.4), 0, 'YXZ')); fm.setMatrixAt(k++, new THREE.Matrix4().compose(V3(x + r * 0.5, 0.02, z), q, V3(sc, sc * (1 - lay * 0.12), sc))) } }); fm.frustumCulled = false; g.add(fm); return g } };
+
+/* ───────── 강물 ───────── */
+const NI = 28, imp = Array.from({ length: NI }, () => new THREE.Vector4(0, 0, -99, 0)); let impI = 0, impN = { value: 0 };
+const addRipple = (x, z, a) => { imp[impI++ % NI].set(x, z, T.value, a); impN.value = min(NI, impI) };
+const SWELL = `float swellH(vec2 p){if(swell<=0.)return 0.;float a=swell*exp(p.y/90.);return a*(.6*sin(.62*p.y-1.2*uT+.5*sin(.21*p.x))+.4*sin(1.13*p.y+.3*p.x-1.7*uT));}`;
+const swellH = (x, z) => simSwell(U.swell.value, x, z, swellT());
+const swellT = () => T.value % 1e5;
+const waterMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, premultipliedAlpha: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+  uniforms: { pano: U.pano, side: U.side, far0: U.far, swell: U.swell, rain: U.rain, ampK: U.amp, bodyC: U.body, absb: U.absorb, hazeC: U.haze, hz: U.hz, wav: { value: waves }, uT: T, imp: { value: imp }, impN, sdir: { value: sunDir } },
+  vertexShader: 'varying vec3 w;uniform float uT,swell;'+SWELL+'void main(){w=position;w.y=swellH(w.xz);gl_Position=projectionMatrix*modelViewMatrix*vec4(w,1.);}',
+  fragmentShader: `varying vec3 w;uniform sampler2D wav;uniform float uT;uniform vec4 imp[${NI}];uniform int impN;uniform vec3 sdir,bodyC,absb,hazeC;uniform float far0,swell,rain,ampK,hz;${SWELL}float hh(vec2 p){p=fract(p*vec2(.1031,.1137));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}${ENV}${SHORE}
+void main(){
+ if(length(w.xz-vec2(0.,2.15))>far0)discard;
+ vec3 E=w-cameraPosition;float D=length(E);vec3 V=E/D;vec2 p=w.xz;
+ vec2 fl=uT*vec2(.16,.03);
+ float gust=texture2D(wav,p/61.+uT*.003).x+texture2D(wav,p.yx/97.-uT*.002).y; float amp=.55+1.5*smoothstep(-.16,.24,gust);
+ float dep=max(0.,w.y+(shoreZ(p.x)>p.y?1.3*(1.-exp(-.1*(shoreZ(p.x)-p.y))):-.105*(p.y-shoreZ(p.x))));
+ amp*=(.35+.65*smoothstep(0.,.35,dep))*ampK;
+ vec2 s=texture2D(wav,(p-fl)/1.7+uT*vec2(.016,.031)).xy*.17+texture2D(wav,(p.yx*vec2(1.,-1.)-fl.yx)/5.3+uT*vec2(-.011,.013)).yx*.16+texture2D(wav,(p-fl)/17.+uT*.004).xy*.09; s*=amp*.55*(1.-.35*smoothstep(4.,40.,D));
+ float foam=0.;
+ if(swell>0.){float e=.05;float h0=swellH(p);s+=vec2(swellH(p+vec2(e,0.))-h0,swellH(p+vec2(0.,e))-h0)/e*(1.+.8*smoothstep(.6,.1,dep));}
+ float rn=0.; if(rain>0.){ float fd=smoothstep(16.,5.,D); if(fd>0.)for(int o=0;o<3;o++){float sc=o==0?4.2:o==1?6.1:2.6;vec2 q=p*sc+float(o)*7.7,ic=floor(q);float per=.9+.5*hh(ic+3.);float tt=uT/per+hh(ic);float cyc=floor(tt),ph=fract(tt);vec2 c=vec2(hh(ic+cyc*1.7),hh(ic+cyc*2.3+9.))*.5+.25;vec2 r=fract(q)-c;float d=length(r)+1e-3;float R1=ph*.25+.01;float en=exp(-pow((d-R1)/.035,2.))*(1.-ph)*(1.-ph)*smoothstep(.0,.06,.25-abs(d-.0)+.02);s+=r/d*sin((d-R1)*95.)*en*.75*fd;rn+=smoothstep(.05,.0,d)*smoothstep(.10,.0,ph)*fd;} }
+ for(int i=0;i<impN;i++){ vec4 m=imp[i];float t=uT-m.z;if(t>9.)continue;vec2 r=p-m.xy;float d=length(r)+1e-4;float R0=t*.62;if(d>R0+1.1)continue;
+  float wd=.10+.13*t; float en=exp(-pow((d-R0*.82)/wd,2.))*m.w*exp(-t*.42)/(1.+t*.55); float k=62./(1.+t*1.5);
+  s+=r/d*sin(k*(d-R0))*en*1.15; foam+=smoothstep(.16*m.w+.05,.0,d)*exp(-t*3.2)*step(.0,t); }
+ float far=smoothstep(3.,45.,D), sg=mix(.010,.034,far)*(.5+.5*amp)+rain*.022*smoothstep(3.,14.,D);
+ vec3 n=normalize(vec3(-s.x,1.,-s.y)); float cs=max(dot(-V,n),.015);
+ float Fr=.02+.98*pow(1.-cs,5.); Fr=mix(Fr,min(Fr,.80),far);
+ vec3 refl=vec3(0.); vec2 vh=normalize(V.xz); float W=0.;
+ for(int i=-2;i<=2;i++){float f=float(i);vec2 s2=s+vh*sg*f*.8+vec2(-vh.y,vh.x)*sg*.35*sin(f*2.4);vec3 r=reflect(V,normalize(vec3(-s2.x,1.,-s2.y)));r.y=abs(r.y)+.002;float ww=exp(-f*f*.28);refl+=min(envMapAt(r,1.2+far*1.8),vec3(16.))*ww;W+=ww;}
+ refl/=W;
+ vec3 body=bodyC; body+=bodyC*vec3(1.4,.9,.35)*pow(max(0.,dot(V,sdir)),2.);
+ float path=dep/sqrt(1.-(1.-V.y*V.y)/1.77)*1.9; vec3 tr=exp(-path*absb); float tm=dot(tr,vec3(.33));
+ float edge=smoothstep(.0,.012,dep+(swell>0.?0.:.004));
+ vec3 c=body*(1.-tm)*(1.-Fr)+refl*Fr; float al=1.-(1.-Fr)*tm; 
+ float fm=clamp(foam+rn*.35,0.,.75)*(.55+.45*sin(p.x*90.)*sin(p.y*83.)); c=mix(c,vec3(.95,.82,.68),fm); al=mix(al,1.,fm);
+ float lap=smoothstep(.010,.0,abs(dep-.007-.003*sin(uT*.9+p.x*3.)))*.10; c+=vec3(.9,.75,.6)*lap;al=min(1.,al+lap);
+ if(swell>0.){vec2 wp=p+texture2D(wav,p/3.1).xy*.25;vec2 b=texture2D(wav,wp/1.9+vec2(0.,uT*.018)).xy+.6*texture2D(wav,wp.yx/1.1-uT*.012).xy;float lace=1.-smoothstep(.02,.20,abs(b.x));lace=max(lace,1.-smoothstep(.02,.16,abs(b.y+.05)));float bub=clamp(.25+.75*lace,0.,1.);float ed=smoothstep(.030,.004,dep);float cr=smoothstep(.55,1.05,w.y/swell)*smoothstep(.55,.12,dep)*smoothstep(.02,.06,dep);float tr2=smoothstep(.17,.03,dep)*.62*lace*(.4+.6*smoothstep(-.2,.3,gust+b.y));
+  float fo=clamp(ed*(.45+.55*bub)+cr*(.35+.75*bub)+tr2,0.,.93); fo=max(fo,.55*smoothstep(1.02,1.35,w.y/(swell*exp(p.y/90.))+(b.x+gust)*.7)*smoothstep(-2.,-9.,p.y)*bub*smoothstep(70.,20.,D)); c=mix(c,vec3(.90,.95,.97),fo);al=mix(al,1.,fo);}
+ c=mix(c,hazeC,hz*smoothstep(.38,1.,D/min(far0,640.)));
+ gl_FragColor=vec4(c/max(al,.02),al);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+ gl_FragColor.a*=edge;gl_FragColor.rgb*=gl_FragColor.a;}` });
+{ const g = new THREE.PlaneGeometry(1, 1, 80, 170), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getX(i) * 2, v = p.getY(i) + 0.5; p.setXYZ(i, u * (12 + 1500 * v * v), 0, 2.7 - 3.2 * v - 640 * v ** 3) } const m = new THREE.Mesh(g, waterMat); m.renderOrder = 5; m.frustumCulled = false; scene.add(m) }
+
+/* ───────── 물방울 ───────── */
+const ND = 900, dp = new Float32Array(ND * 3), dv = new Float32Array(ND * 3), dt0 = new Float32Array(ND * 2).fill(-99), dg = new THREE.BufferGeometry(); let di = 0;
+dg.setAttribute('position', new THREE.BufferAttribute(dp, 3)); dg.setAttribute('vel', new THREE.BufferAttribute(dv, 3)); dg.setAttribute('ts', new THREE.BufferAttribute(dt0, 2));
+const dropMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: T, px: { value: 1 } },
+  vertexShader: `attribute vec3 vel;attribute vec2 ts;uniform float uT,px;varying float a;varying vec2 sd;void main(){float t=uT-ts.x;vec3 p=position+vel*t*(1.-.18*t)-vec3(0.,4.9*t*t,0.);vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;a=(t<0.||p.y<position.y-.015||t>1.5)?0.:1.;gl_PointSize=a>0.?clamp(ts.y*px*projectionMatrix[1][1]/-m.z,1.6*min(1.,ts.y*180.),42.):0.;
+   vec3 v=(viewMatrix*vec4(vel-vec3(0.,9.8*t,0.),0.)).xyz;sd=v.xy/(length(v)+.01);}`,
+  fragmentShader: `varying float a;varying vec2 sd;void main(){if(a<.5)discard;vec2 q=gl_PointCoord*2.-1.;q.y=-q.y;float l=length(sd);vec2 e=l>.05?sd/l:vec2(0.,1.);q=vec2(dot(q,e),dot(q,vec2(-e.y,e.x))*(1.+1.3*l));float r=length(q);if(r>1.)discard;
+   float hi=smoothstep(.55,.0,length(q-vec2(.25,.2)));vec3 c=mix(vec3(.42,.36,.30),vec3(1.,.86,.66),smoothstep(.2,1.,r)*.6+hi);gl_FragColor=vec4(c,(.45+.5*hi)*smoothstep(1.,.75,r));}` });
+const drops = new THREE.Points(dg, dropMat); drops.frustumCulled = false; drops.renderOrder = 7; scene.add(drops);
+function splash(x, z, vx, vz, k) { // k: 세기
+  const n = Math.round(30 + 90 * k), V = hypot(vx, vz) + 1e-6; for (let i = 0; i < n; i++) { const j = di++ % ND, a = Math.random() * 6.28, sp = (0.3 + Math.random()) * (0.45 + 1.1 * k), up = (0.4 + Math.random() ** 2 * 1.9) * (0.6 + 1.1 * k), fw = Math.random() * 0.22 * V * k;
+    dp.set([x + cos(a) * 0.035, 0.005 + swellH(x, z), z + sin(a) * 0.035], j * 3); dv.set([cos(a) * sp + vx / V * fw * 1.6, up, sin(a) * sp + vz / V * fw * 1.6], j * 3); dt0.set([T.value + Math.random() * 0.03, (0.004 + Math.random() ** 3 * 0.026) * (0.6 + k * 0.7)], j * 2) }
+  for (const k of ['position', 'vel', 'ts']) dg.attributes[k].needsUpdate = true;
+}
+
+/* ───────── 비 ───────── */
+const rainFx = (() => { const n = 1500, p = new Float32Array(n * 6), e = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const x = R() * 2 - 1, y = R(), z = R(); p.set([x, y, z, x, y, z], i * 6); e[i * 2 + 1] = 1 } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('e', new THREE.BufferAttribute(e, 1));
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: T }, vertexShader: 'attribute float e;uniform float uT;varying float a;void main(){float d=.9+position.z*position.z*17.;float y=fract(position.y-uT*(8.2+position.z*1.5)/9.)*9.-2.5;vec3 q=vec3(position.x*(1.+d*.95)+(y-e*.17)*.05,y-e*(.10+.012*d),-d);vec3 f=normalize(vec3(viewMatrix[0][2],0.,viewMatrix[2][2]));vec3 r=vec3(f.z,0.,-f.x);vec3 w=vec3(cameraPosition.x,1.2,cameraPosition.z)+r*q.x+vec3(0.,q.y,0.)-f*d;a=(.30-.011*d)*(e>.5?.15:1.);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}', fragmentShader: 'varying float a;void main(){gl_FragColor=vec4(.82,.88,.90,a);}' });
+  const l = new THREE.LineSegments(g, m); l.frustumCulled = false; l.renderOrder = 8; l.visible = false; scene.add(l); return l })();
+function drizzle(dt) { let n = Math.random() < dt * 170 - Math.floor(dt * 170) ? 1 : 0; n += Math.floor(dt * 170); while (n--) { const x = (Math.random() * 2 - 1) * 2.6, z = 2.1 - Math.random() * 4.5, y = max(0, ground(x, z) + 0.015); for (let i = 0; i < 2; i++) { const j = di++ % ND, a = Math.random() * 6.28; dp.set([x, y, z], j * 3); dv.set([cos(a) * 0.35, 0.5 + Math.random() * 0.6, sin(a) * 0.35], j * 3); dt0.set([T.value, 0.0032], j * 2) } } for (const k of ['position', 'vel', 'ts']) dg.attributes[k].needsUpdate = true }
+
+/* ───────── 손: 부드럽게 이어 붙인 거리장으로 만든 메시 ───────── */
+const hand = new THREE.Group(); cam.add(hand);
+{ const C = []; // [ax,ay,az,ra, bx,by,bz,rb] 단위 cm, 돌 중심이 원점
+  const chain = (p, r) => { const o = []; for (let i = 0; i < p.length - 1; i++) o.push([...p[i], r[i], ...p[i + 1], r[i + 1]]); return o };
+  const F = [chain([[5.6, -1.2, 5.6], [5.3, -0.5, 1.9], [4.4, -0.15, -1.6], [2.1, -0.1, -4.2], [0.3, -0.1, -4.9]], [1.05, 0.95, 0.86, 0.78, 0.66]),
+    chain([[5.2, -2.6, 5.9], [4.6, -2.9, 1.7], [2.3, -2.35, -1.2], [-0.4, -2.0, -2.3], [-1.9, -1.8, -2.2]], [1.05, 0.96, 0.86, 0.76, 0.66]),
+    chain([[4.6, -3.9, 6.3], [3.7, -4.6, 2.4], [1.2, -4.0, 0.6], [-0.4, -3.2, 1.3], [-0.9, -2.7, 2.2]], [1.0, 0.92, 0.82, 0.74, 0.64]),
+    chain([[4.0, -4.9, 7.0], [2.9, -5.9, 3.8], [1.0, -5.3, 2.5], [-0.1, -4.4, 3.1], [-0.4, -3.8, 3.8]], [0.9, 0.78, 0.70, 0.64, 0.56]),
+    chain([[4.6, -1.6, 9.6], [3.0, 0.5, 7.4], [1.5, 1.75, 4.2], [0.2, 1.95, 1.3]], [1.55, 1.2, 1.0, 0.76])];
+  const palm = [[5.4, -1.8, 5.8, 1.25, 5.6, -2.2, 10.6, 1.6], [4.9, -3.0, 6.2, 1.25, 5.3, -3.0, 10.8, 1.65], [4.2, -4.2, 6.8, 1.15, 5.0, -3.8, 11.0, 1.5], [5.4, -2.6, 10.5, 1.95, 6.6, -3.2, 17, 2.15], [5.0, -3.4, 10.8, 1.8, 6.2, -4.1, 17, 2.0]];
+  const cap = (x, y, z, c) => { const bx = c[4] - c[0], by = c[5] - c[1], bz = c[6] - c[2], px = x - c[0], py = y - c[1], pz = z - c[2], t = clamp((px * bx + py * by + pz * bz) / (bx * bx + by * by + bz * bz), 0, 1); return hypot(px - bx * t, py - by * t, pz - bz * t) - lerp(c[3], c[7], t) };
+  const sm = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return min(a, b) - h * h * k * 0.25 };
+  const nailP = [[-0.05, 2.55, 0.85], [-0.2, 0.35, -5.35]], nailD = [V3(0, 0.96, -0.2), V3(-0.3, 0.55, -0.8)];
+  const sdf = (x, y, z) => { let d = 99; for (const c of palm) d = sm(d, cap(x, y, z, c), 1.1); for (const f of F) { let e = 99; f.forEach((c, i) => { e = sm(e, cap(x, y, z, c), 0.35) }); for (let i = 1; i < f.length; i++) { const c = f[i]; e = sm(e, hypot(x - c[0], y - c[1], z - c[2]) - c[3] * 1.05, 0.3) } d = sm(d, e, 0.45) }
+    return d };
+  const lo = [-3.4, -7.4, -6.4], st = 0.24, nx = 52, ny = 44, nz = 96, G = new Float32Array(nx * ny * nz), id = (i, j, k) => i + nx * (j + ny * k);
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) G[id(i, j, k)] = sdf(lo[0] + i * st, lo[1] + j * st, lo[2] + k * st);
+  const pos = [], nor = [], col = [], ix = [], vi = new Int32Array(G.length).fill(-1);
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { let sx = 0, sy = 0, sz = 0, n = 0; const e = (a, b) => { const A = G[id(i + a[0], j + a[1], k + a[2])], B = G[id(i + b[0], j + b[1], k + b[2])]; if (A < 0 !== B < 0) { const t = A / (A - B); sx += lerp(a[0], b[0], t); sy += lerp(a[1], b[1], t); sz += lerp(a[2], b[2], t); n++ } };
+    for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { e([0, a, b], [1, a, b]); e([a, 0, b], [a, 1, b]); e([a, b, 0], [a, b, 1]) } if (!n) continue;
+    let x = lo[0] + (i + sx / n) * st, y = lo[1] + (j + sy / n) * st, z = lo[2] + (k + sz / n) * st; const h = 0.05; let N; for (let r = 0; r < 2; r++) { N = V3(sdf(x + h, y, z) - sdf(x - h, y, z), sdf(x, y + h, z) - sdf(x, y - h, z), sdf(x, y, z + h) - sdf(x, y, z - h)).normalize(); const d = sdf(x, y, z); x -= N.x * d; y -= N.y * d; z -= N.z * d }
+    vi[id(i, j, k)] = pos.length / 3; pos.push(x / 100, y / 100, z / 100); nor.push(N.x, N.y, N.z);
+    let red = 0, nail = 0; F.forEach(f => { const t = f[f.length - 1]; red = max(red, exp(-((x - t[4]) ** 2 + (y - t[5]) ** 2 + (z - t[6]) ** 2) / 1.6)); for (let q = 1; q < f.length; q++) red = max(red, 0.55 * exp(-((x - f[q][0]) ** 2 + (y - f[q][1]) ** 2 + (z - f[q][2]) ** 2) / 1.3)) });
+    nailP.forEach((p, q) => { const d = hypot((x - p[0]) / 0.50, (y - p[1]) / 0.75, (z - p[2]) / 0.68); nail = max(nail, ss(1.08, 0.94, d) * ss(0.45, 0.7, N.dot(nailD[q]))) });
+    col.push(red, nail, 0) }
+  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) { const A = G[id(i, j, k)] < 0; [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach((d, ax) => { if (A === G[id(i + d[0], j + d[1], k + d[2])] < 0) return; const u = [[0, 1, 0], [0, 0, 1], [1, 0, 0]][ax], v = [[0, 0, 1], [1, 0, 0], [0, 1, 0]][ax]; const q = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([a, b]) => vi[id(i - u[0] * a - v[0] * b, j - u[1] * a - v[1] * b, k - u[2] * a - v[2] * b)]); if (q.some(t => t < 0)) return; A ? ix.push(q[0], q[1], q[2], q[0], q[2], q[3]) : ix.push(q[0], q[2], q[1], q[0], q[3], q[2]) }) }
+  const g = new THREE.BufferGeometry(); for (const [n, a] of [['position', pos], ['normal', nor], ['color', col]]) g.setAttribute(n, new THREE.Float32BufferAttribute(a, 3)); g.setIndex(ix);
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.56 }); m.defines = { ...m.defines };
+  dress(m, `vec3 P=vL; float a=n3(P*160.),b=n3(P*620.),c=n3(P*2100.); vec3 k=mix(vec3(.60,.355,.235),vec3(.70,.43,.30),a); k=mix(k,vec3(.68,.30,.205),vC.x*.55); k*=.90+.13*b+.08*c; k=mix(k,vec3(.78,.50,.40),vC.y*.75);
+   bmp=((vec3(n3(P*1500.),n3(P*1500.+7.),n3(P*1500.+13.))-.5)*.22+(vec3(n3(P*420.),n3(P*420.+7.),n3(P*420.+13.))-.5)*.16)*(1.-vC.y); rgh=(c-.5)*.16-vC.y*.26; diffuseColor.rgb=k;`, 'varying vec3 vC;');
+  const ob = m.onBeforeCompile; m.onBeforeCompile = s => { ob(s); s.vertexShader = 'attribute vec3 color;varying vec3 vC;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvC=color;'); s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '{vec3 ve=normalize(vViewPosition);float fr=pow(1.-abs(dot(ve,normal)),2.5);totalEmissiveRadiance+=vec3(.55,.17,.07)*fr*.42+vec3(.05,.02,.012);}') };
+  const hm = new THREE.Mesh(g, m); hm.frustumCulled = false; hand.add(hm);
+  // 소매: 주름 잡힌 니트
+  const sg = new THREE.CylinderGeometry(1, 1, 1, 56, 70, true), p = sg.attributes.position, a0 = V3(0.0605, -0.031, 0.135), dir = V3(0.16, -0.12, 0.98).normalize(), sx = V3(1, 0, 0).addScaledVector(dir, -dir.x).normalize(), sy = dir.clone().cross(sx);
+  for (let i = 0; i < p.count; i++) { const t = 0.5 - p.getY(i), th = atan2(p.getZ(i), p.getX(i)), cuff = ss(0.085, 0.075, t); let r = 0.034 + 0.020 * ss(0, 0.7, t) + (1 - cuff) * 0.004; r += (1 - cuff) * 0.0042 * sin(t * 62 + 2.2 * sin(th + 1) + th) * ss(0.08, 0.2, t) + cuff * 0.0009 * cos(th * 42); if (t < 0.004) r *= 0.9; const q = a0.clone().addScaledVector(dir, t * 0.62).addScaledVector(sx, cos(th) * r * 1.12).addScaledVector(sy, sin(th) * r); p.setXYZ(i, q.x, q.y, q.z) }
+  sg.computeVertexNormals(); const sm2 = dress(new THREE.MeshStandardMaterial({ color: 0x3b4a4e, roughness: 0.96, side: THREE.DoubleSide }), 'vec3 P=vL; float r=sin(P.z*2600.+n3(P*500.)*3.)*sin((P.x+P.y)*2200.); diffuseColor.rgb*=.72+.30*r*.5+.35*n3(P*800.); bmp=(vec3(n3(P*1300.),n3(P*1300.+7.),n3(P*1300.+13.))-.5)*.5;');
+  const sl = new THREE.Mesh(sg, sm2); sl.frustumCulled = false; hand.add(sl);
+}
+const stoneMat = dress(new THREE.MeshStandardMaterial({ roughness: 0.62 }), PEB); stoneMat.defines.HELD = 1;
+const stone = new THREE.Mesh(new THREE.BufferGeometry(), stoneMat); stone.frustumCulled = false; stone.visible = false; scene.add(stone);
+const mirror = new THREE.Mesh(stone.geometry, new THREE.MeshBasicMaterial({ color: 0x15140f, transparent: true, opacity: 0.45, depthTest: false })); mirror.renderOrder = 6; mirror.frustumCulled = false; mirror.visible = false; scene.add(mirror);
+
+/* ───────── 소리: 전부 합성 ───────── */
+let AC, out, soundOn = true;
+function audio() { if (AC) { if (AC.state === 'suspended') AC.resume(); return } try { AC = new (window.AudioContext || webkitAudioContext)() } catch { return }
+  out = AC.createGain(); out.gain.value = soundOn ? 1 : 0; out.connect(AC.destination);
+  const n = AC.sampleRate * 4, b = noiseB = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; l = l * 0.97 + w * 0.03; d[i] = l * 3 + w * 0.12 }
+  ambience();
+  const drip = () => { if (document.visibilityState === 'visible') { const v = { river: 1, sea: 0.25, forest: 1.5, pond: 0.35 }[place]; blip((place === 'forest' ? 900 : 500) + Math.random() * 900, (0.018 + Math.random() * 0.02) * v, 0.05 + Math.random() * 0.05, 0, 1.5) } setTimeout(drip, (90 + Math.random() * 420) * { river: 1, sea: 2, forest: 0.25, pond: 5 }[place]) }; drip();
+  const bird = () => { if (document.visibilityState === 'visible' && place === 'sea') { for (let i = 0; i < 3; i++) blip(1500 - i * 60, 0.012, 0.28, i * 0.36, 0.62, 0.5) } else if (document.visibilityState === 'visible' && place !== 'forest') { const f = 2600 + Math.random() * 900, k = 2 + Math.floor(Math.random() * 3); for (let i = 0; i < k; i++) blip(f, 0.010, 0.09, i * 0.17, 0.75, Math.random() * 1.6 - 0.8) } setTimeout(bird, (6000 + Math.random() * 11000) * (place === 'pond' ? 0.4 : 1)) }; setTimeout(bird, 3500) }
+let noiseB, amb = null;
+function ambience() { if (!AC) return; const t = AC.currentTime; if (amb) { const o = amb; o.g.gain.setTargetAtTime(0, t, 0.4); setTimeout(() => { o.src.forEach(s => s.stop()); o.g.disconnect() }, 2500) }
+  const g = AC.createGain(), src = []; g.gain.value = 0; g.gain.setTargetAtTime(1, t, 0.6); g.connect(out); amb = { g, src };
+  const loop = (type, f, q, v, rate, lf, ld) => { const s = AC.createBufferSource(); s.buffer = noiseB; s.loop = true; s.playbackRate.value = rate; const F = AC.createBiquadFilter(); F.type = type; F.frequency.value = f; F.Q.value = q; const G = AC.createGain(); G.gain.value = v; const o = AC.createOscillator(), og = AC.createGain(); o.frequency.value = lf; og.gain.value = ld; o.connect(og).connect(G.gain); o.start(); s.connect(F).connect(G).connect(g); s.start(t, Math.random() * 3); src.push(s, o) };
+  if (place === 'river') { loop('bandpass', 420, .5, .10, .8, .13, .03); loop('bandpass', 1500, .8, .045, 1, .31, .02); loop('bandpass', 240, .6, .10, .6, .07, .05) }
+  if (place === 'sea') { loop('lowpass', 420, .4, .13, .7, .191, .11); loop('bandpass', 1100, .5, .11, 1, .191, .10); loop('highpass', 3200, .4, .07, 1.1, .191, .065); loop('lowpass', 160, .4, .16, .5, .06, .06) }
+  if (place === 'forest') { loop('highpass', 2600, .3, .16, 1.3, .09, .03); loop('bandpass', 1300, .4, .10, 1, .17, .02); loop('lowpass', 300, .4, .07, .6, .05, .03) }
+  if (place === 'pond') { loop('bandpass', 500, .4, .025, .6, .06, .015); loop('bandpass', 5200, 14, .035, 1.2, 9, .03) } }
+function blip(f, g, dur, del, up, pan = Math.random() * 1.6 - 0.8) { if (!AC) return; const t = AC.currentTime + del, o = AC.createOscillator(), G = AC.createGain(), P = AC.createStereoPanner(); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * up, t + dur); G.gain.setValueAtTime(0, t); G.gain.linearRampToValueAtTime(g, t + 0.004); G.gain.exponentialRampToValueAtTime(1e-4, t + dur); P.pan.value = pan; o.connect(G).connect(P).connect(out); o.start(t); o.stop(t + dur + 0.02) }
+function burst(f, q, g, dur, del = 0, type = 'bandpass', f2 = f) { if (!AC) return; const t = AC.currentTime + del, s = AC.createBufferSource(), F = AC.createBiquadFilter(), G = AC.createGain(); s.buffer = noiseB; F.type = type; F.Q.value = q; F.frequency.setValueAtTime(f, t); F.frequency.exponentialRampToValueAtTime(f2, t + dur); G.gain.setValueAtTime(0, t); G.gain.linearRampToValueAtTime(g, t + 0.003); G.gain.exponentialRampToValueAtTime(1e-4, t + dur); s.connect(F).connect(G).connect(out); s.start(t, Math.random() * 3); s.stop(t + dur + 0.02) }
+const sfx = { clack() { for (let i = 0; i < 3; i++) { const d = i * (0.03 + Math.random() * 0.04); burst(2600 + Math.random() * 1800, 9, 0.9 / (i + 1), 0.045, d); blip(1900 + Math.random() * 900, 0.05 / (i + 1), 0.03, d, 0.9, 0.1) } },
+  whoosh(v) { burst(500, 1.1, 0.25 + v * 0.02, 0.26, 0, 'bandpass', 1700) },
+  skip(d, k) { const del = d / 343, g = (0.35 + 0.75 * k) / (1 + d * 0.045); burst(2400, 0.9, g, 0.05, del); burst(900, 1.2, g * 0.9, 0.13, del, 'bandpass', 420); blip(330 + Math.random() * 120 + (1 - k) * 250, g * 0.34, 0.09, del + 0.02, 1.9, 0) },
+  plop(d) { const del = d / 343, g = 1 / (1 + d * 0.04); burst(700, 0.8, g * 0.8, 0.22, del, 'bandpass', 300); blip(190, g * 0.5, 0.17, del + 0.03, 2.3, 0); blip(420, g * 0.18, 0.1, del + 0.16, 1.8, 0) } };
+$('snd').onclick = () => { soundOn = !soundOn; audio(); if (out) out.gain.value = soundOn ? 1 : 0; $('snd').textContent = soundOn ? L.on : L.off; $('snd').setAttribute('aria-pressed', soundOn) };
+
+/* ───────── 게임 진행 ───────── */
+/* ───────── 랭킹: 네 장소 통합 ───────── */
+const onSite = /(^|\.)everpinej\.com$/.test(location.hostname), SITE_API = 'https://mulsujebi-rank.lalajoo71.workers.dev', API = window.MULSU_API || (onSite ? SITE_API : '');
+let myKey = saved('mulsu_id'); if (!/^[0-9a-f]{32}$/.test(myKey || '')) { myKey = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); saved('mulsu_id', myKey) }
+const pickOne = a => a[Math.floor(Math.random() * a.length)], autoName = () => L.auto.map(pickOne).join(L.sep);
+let myName = saved('mulsu_name') || '', isAuto = !myName || saved('mulsu_auto') === '1', asked = 0; const keepName = (n, auto) => { myName = n; isAuto = auto; saved('mulsu_name', n); saved('mulsu_auto', auto ? '1' : '0') }; if (!myName) keepName(autoName(), true);
+let view = 'week', board = null, pending = null, sending = false;
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e };
+const DEMO = [['한라산', 21, 58.2, 'river'], ['Lucky Heron', 19, 61, 'sea'], ['윤슬', 17, 49.6, 'river'], ['연잎', 15, 31.4, 'pond'], ['ねむいカメ', 14, 47.2, 'forest'], ['勇敢的水獭', 11, 38, 'river'], ['몽돌', 9, 33.1, 'sea'], ['빗소리', 6, 21.4, 'forest'], ['첫물결', 3, 10.8, 'pond']].map(([name, n, d, place]) => ({ name, n, d, place })); let demoMe = null;
+const beats = (a, b) => a.n > b.n || (a.n === b.n && a.d > b.d);
+async function call(path, body) { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000); try { const r = await fetch(API + path, { method: body ? 'POST' : 'GET', headers: { 'x-player': myKey, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body), signal: c.signal }); const j = await r.json(); if (!r.ok) throw Object.assign(new Error(j.error), { code: j.error }); return j } finally { clearTimeout(t) } }
+function demoBoard() { const T = DEMO.slice(); if (demoMe) T.push({ ...demoMe, name: myName, me: true }); T.sort((a, b) => beats(a, b) ? -1 : 1); const i = T.findIndex(r => r.me), b = { top: T, me: i < 0 ? null : { ...T[i], rank: i + 1 } }; return { week: b, all: b } }
+async function loadBoard() { if (!API) { board = onSite ? null : demoBoard(); return renderRank() } try { board = await call('/top') } catch { } renderRank() }
+function renderRank() {
+  const box = $('rank'), b = board?.[view]; box.replaceChildren(); $('rankbtn').hidden = !b; showBest(); if (!b) return;
+  box.append(el('span', 'rh', (view === 'week' ? L.week : L.all) + (API ? '' : ` (${L.ex})`)));
+  const row = (i, r) => { const e = el('span', 'rr' + (r.me ? ' me' : '')); e.append(el('i', '', i), el('b', '', r.name), el('span', '', L.n(r.n))); return e };
+  if (!b.top.length) box.append(el('span', 'rr first', L.none)); b.top.slice(0, 5).forEach((r, i) => box.append(row(i + 1, r))); if (b.me && b.me.rank > 5) box.append(row(b.me.rank, { name: myName, n: b.me.n, me: true }));
+  if (!$('sheet').hidden) renderSheet();
+}
+function renderSheet() {
+  const b = board?.[view]; for (const t of ['week', 'all']) $('t-' + t).setAttribute('aria-pressed', t === view);
+  const li = (i, r) => { const e = el('li', r.me ? 'me' : ''); e.append(el('i', '', i), el('b', '', r.name), el('span', '', L.n(r.n)), el('small', '', `${pname(r.place)} ${r.d.toFixed(1)}m`)); return e };
+  $('list').replaceChildren(...(b?.top || []).map((r, i) => li(i + 1, r))); if (b?.me && b.me.rank > b.top.length) $('list').append(li(b.me.rank, { ...b.me, name: myName, me: true }));
+  $('note').textContent = [b?.top.length ? '' : L.firstUp, view === 'week' ? L.weekNote : L.allNote, API ? '' : L.exNote].filter(Boolean).join(' ');
+}
+const openSheet = on => { $('sheet').hidden = !on; if (on) { $('nm').value = myName; nameError($('rename'), ''); renderSheet(); loadBoard(); $('close').focus() } else canvas.focus() };
+$('rankbtn').onclick = () => openSheet(true); $('close').onclick = () => openSheet(false); $('sheet').addEventListener('pointerdown', e => { if (e.target === $('sheet')) openSheet(false) });
+for (const t of ['week', 'all']) $('t-' + t).onclick = () => { view = t; renderRank() };
+async function submit() { // 내 기록을 넘은 던지기를 올린다. 자동 이름이 겹치면 숫자를 붙인다
+  const q = pending; if (!q) return board; if (!API) { if (!demoMe || beats(q, demoMe)) demoMe = { n: q.n, d: q.d, place: q.q.place }; pending = null; board = demoBoard(); renderRank(); return board }
+  for (let i = 0; ; i++) try { const r = await call('/score', { throw: q.q, name: myName }); if (pending === q) pending = null; board = r; renderRank(); return r } catch (e) { if (e.code !== 'taken' || !isAuto || i > 5) throw e; keepName((autoName() + (2 + Math.floor(Math.random() * 98))).slice(0, 14), true) }
+}
+const nameError = (f, m) => { f.querySelector('output').textContent = m };
+async function saveName(f) {
+  const i = f.querySelector('input'), b = f.querySelector('button'), v = i.value.normalize('NFC').trim().replace(/\s+/g, ' '); nameError(f, ''); if (!/^[\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ーa-zA-Z0-9 ]{2,14}$/u.test(v)) return nameError(f, L.err.name); b.disabled = true;
+  try { if (API) await call('/name', { name: v }); keepName(v, false); await loadBoard(); nameError(f, L.saved); i.blur(); if (f.id === 'join') setTimeout(() => f.hidden = true, 900); if (pending) submit().then(ranked).catch(() => { }) } catch (e) { nameError(f, L.err[e.code] || L.err.nameNet) } b.disabled = false;
+}
+for (const id of ['join', 'rename']) $(id).addEventListener('submit', e => { e.preventDefault(); saveName(e.target) });
+function ranked(r) { const w = r?.week?.me, a = r?.all?.me; if (mode === 'done' && w) setRk(() => L.me(w.rank, a && a.rank <= 10 && a.rank !== w.rank ? a.rank : 0)) }
+async function afterThrow(q, n, d) {
+  setRk(null); $('join').hidden = true; if (n < 1 || (!API && onSite)) return; const rec = { q, n, d }, w = board?.week.me, a = board?.all.me; if (!pending || beats(rec, pending)) pending = rec;
+  if (isAuto && asked++ < 3) { $('jn').value = ''; $('jn').placeholder = myName; nameError($('join'), ''); $('join').hidden = false }
+  if (w && a && !beats(pending, w) && !beats(pending, a)) { pending = null; return ranked(board) } if (sending) return; sending = true;
+  try { ranked(await submit()); if (isAuto) $('jn').placeholder = myName } catch (e) { if (mode === 'done') setRk(() => L.err[e.code] || L.err.net) } sending = false;
+}
+let passT = 0;
+function chase(n) { // 던지는 동안: 방금 넘은 사람과 다음 상대
+  const T = board?.[view]?.top.filter(r => !r.me); if (!T?.length) return; const over = T.find(r => r.n === n - 1), next = [...T].reverse().find(r => r.n >= n), now = performance.now(), s = next ? L.next(next.name, next.n) : L.top;
+  if (over) { $('nx').textContent = next ? L.over(over.name) : s; passT = now + 650 } else if (now > passT) $('nx').textContent = s;
+}
+
+let best; const bkey = () => place === 'river' ? 'mulsu1' : 'mulsu1_' + place;
+const loadBest = () => { best = { n: 0, d: 0 }; try { best = { ...best, ...JSON.parse(localStorage.getItem(bkey()) || '{}') } } catch { } };
+const showBest = () => $('best').textContent = best.n && !board ? `${pname(place)} ${L.n(best.n)}, ${best.d.toFixed(1)}m` : '';
+const say = f => { sayFn = f; paintSay(); $('msg').style.opacity = 1 };
+const hush = () => $('msg').style.opacity = 0;
+let mode = 'pick', mt = 0, held = null, phys = null, pan = V3(0, 0, 0), pull = 0, pullX = 0, wind = 0, aimYaw = 0, thr = null, look = V3(0, 0, 0), charge = -1, hover = null, narrow = 1, first = true;
+const eye = V3(0, 1.2, 2.55), cur = { p: V3(0, 1.6, 2.7), yaw: 0, pitch: -0.3, fov: 58 }, stFrom = { p: V3(), q: new THREE.Quaternion() };
+const setMode = m => { mode = m; if (m !== 'done') { setRk(null); $('join').hidden = true } if (m === 'fly') $('nx').textContent = ''; $('ui').className = m; mt = 0; $('places').hidden = m !== 'pick'; $('again').hidden = !(m === 'aim' || m === 'done'); $('again').textContent = m === 'done' ? L.more : L.other };
+function toPick() { if (held && mode === 'aim') { showInst(held, true); sfx.clack() } held = null; stone.visible = mirror.visible = false; $('n').className = ''; setMode('pick'); { const f = first; say(() => [L.pick, f ? L.pick2 : '']) } }
+const grams = s => 4 / 3 * PI * s.scale.x * s.scale.y * s.scale.z * 2650 * 1000;
+function take(s) {
+  if (hover) { tintInst(hover, 1); hover = null }
+  if (s.r > 0.068) return say(() => [L.big, L.big2]);
+  held = s; showInst(s, false); sfx.clack(); stone.geometry = mirror.geometry = geos['3_' + s.v]; stone.scale.copy(s.scale); mirror.scale.copy(s.scale);
+  stoneMat.color.copy(s.col); (stoneMat.userData.sd ??= { value: 0 }).value = s.sd; (stoneMat.userData.scl ??= { value: V3() }).value.copy(s.scale);
+  stFrom.p.set(s.x, s.y, s.z); stFrom.q.copy(s.q); stone.visible = true; pull = pullX = wind = 0; aimYaw = 0; thr = null; setMode('aim');
+  const k = s.flat < 0.27 ? 0 : s.flat < 0.36 ? 1 : s.flat < 0.5 ? 2 : 3, w = Math.round(grams(s) / 5) * 5, f = first; say(() => [`${L.stone[k]}, ${w}g`, f ? L.how : s.flat > 0.5 ? L.round : '']);
+}
+function launch(vn, dx, relY, low) { // vn: 화면 높이/초, relY: 놓은 높이(0 아래 ~ 1 위)
+  const V = min(24, 5 + 19 * (1 - exp(-vn / 2.9))), yaw = clamp(aimYaw + dx * 0.55, -0.5, 0.5), pitch = lerp(-0.07, 0.24, clamp((relY - 0.42) / 0.5, 0, 1)) * (relY > 0.42 ? 1 : 1);
+  thr = { V, yaw, pitch, h: lerp(0.92, 0.42, low), t: 0, out: false }; setMode('fly'); hush(); first = false; sfx.whoosh(V);
+}
+function release() { // 손을 떠나는 순간
+  const { V, yaw, pitch, h } = thr; thr.out = true; const p = stone.getWorldPosition(V3()); scene.attach(stone);
+  const f = v => Math.round(v * 1e4) / 1e4, q = { place, sx: f(held.scale.x), sy: f(held.scale.y), sz: f(held.scale.z), x: f(clamp(p.x, -1.6, 1.6)), y: f(clamp(p.y, 0.2, 2.2)), z: f(clamp(p.z, 0.8, 2.6)), V: f(V), yaw: f(yaw), pitch: f(pitch), seed: crypto.getRandomValues(new Uint32Array(1))[0], t0: f(T.value % 1e5) };
+  phys = Object.assign(simStart(q), { q, rot: 0, tt: 0 });
+}
+function onPhys(e, s) { const vh = hypot(s.vx, s.vz), d = hypot(s.x - cam.position.x, s.z - cam.position.z);
+  if (e === 'hit') { const k = clamp(vh / 20 * 0.5 + abs(s.vy) / 5 * 0.6, 0.08, 1); if (s.z < shore(s.x)) { addRipple(s.x, s.z, 0.35 + k); splash(s.x, s.z, s.vx, s.vz, k); sfx.skip(d, k) } }
+  if (e === 'skip') { $('nn').textContent = s.n; $('n').className = 'on'; chase(s.n) }
+  if (e === 'cross') { thr.end = 0; thr.cross = true; stone.visible = false; sfx.clack() }
+  if (e === 'land') { thr.end = 0; sfx.clack() }
+  if (e === 'sink') { addRipple(s.x, s.z, 0.8); splash(s.x, s.z, s.vx * 0.3, s.vz * 0.3, 0.32); sfx.plop(d); thr.end = 0 } }
+function finish() {
+  const n = phys.n, d = phys.d, a = Math.round((phys.first || 0) * 57.3); setMode('done'); $('n').className = ''; const rec = n > best.n || (n > 0 && n === best.n && d > best.d);
+  best = { n: max(best.n, n), d: max(best.d, n ? d : 0) }; try { localStorage.setItem(bkey(), JSON.stringify(best)) } catch { } showBest();
+  const tip = n >= 12 || thr.cross ? -1 : a > 24 ? 0 : phys.flat > 0.45 ? 1 : thr.V < 13 ? 2 : a > 17 ? 3 : -1, X = thr.cross, v = Math.round(thr.V * 3.6);
+  say(() => [(X ? L.cross(n) : n ? L.res(n) : L.sink) + (n && rec ? L.rec : ''), L.stat(d.toFixed(1), v, a) + (tip < 0 ? '' : ' ' + L.tips[tip])]);
+  afterThrow(phys.q, n, d);
+}
+
+/* ───────── 입력 ───────── */
+const ray = new THREE.Raycaster(), P2 = new THREE.Vector2(); let ptr = null;
+const pickAt = (x, y) => { P2.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2); ray.setFromCamera(P2, cam); let b = null; for (const m of pickMeshes) { m.boundingSphere = null; for (const h of ray.intersectObject(m)) if (!b || h.distance < b.distance) b = h }
+  if (b) return b.object.userData.L[b.instanceId]; const o = ray.ray.origin, d = ray.ray.direction; let s = null, r = 0.05; for (const q of big) { const t = ((q.x - o.x) * d.x + (q.y - o.y) * d.y + (q.z - o.z) * d.z), e = hypot(o.x + d.x * t - q.x, o.y + d.y * t - q.y, o.z + d.z * t - q.z); if (e < r) { r = e; s = q } } return s };
+canvas.addEventListener('pointerdown', e => { if (ptr) return; audio(); try { canvas.setPointerCapture(e.pointerId) } catch { } ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, mv: 0, pts: [[performance.now(), e.clientX, e.clientY]], low: 0 } });
+canvas.addEventListener('pointermove', e => {
+  if (!ptr) { if (mode === 'pick' && e.pointerType === 'mouse' && mt > 0.6) { const h = pickAt(e.clientX, e.clientY); if (h !== hover) { if (hover) tintInst(hover, 1); hover = h; if (h) tintInst(h, 1.5) } canvas.style.cursor = h ? 'pointer' : 'grab' } else canvas.style.cursor = 'default'; return }
+  if (e.pointerId !== ptr.id) return; const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y; ptr.x = e.clientX; ptr.y = e.clientY; ptr.mv += abs(dx) + abs(dy);
+  if (mode === 'pick' && ptr.mv > 8) { const k = 1.5 / innerHeight; pan.x = clamp(pan.x - dx * k, -1.25, 1.25); pan.z = clamp(pan.z - dy * k, -0.55, 0.5) }
+  if (mode === 'aim') { ptr.pts.push([performance.now(), e.clientX, e.clientY]); if (ptr.pts.length > 40) ptr.pts.shift(); pull = clamp((ptr.y - ptr.y0) / innerHeight, -0.1, 0.4); pullX = clamp((ptr.x - ptr.x0) / innerWidth, -0.4, 0.4); ptr.low = max(ptr.low, pull) } });
+const up = e => { if (!ptr || e.pointerId !== ptr.id) return; const p = ptr; ptr = null;
+  if (e.type === 'pointercancel') { pull = pullX = 0; return }
+  if (mode === 'pick' && p.mv < 10 && mt > 0.5) { const s = pickAt(p.x, p.y); if (s) take(s) }
+  else if (mode === 'arrive' && p.mv < 10 && mt > 0.3) toPick();
+  else if (mode === 'done' && p.mv < 10 && mt > 0.4) toPick();
+  else if (mode === 'aim') { const now = performance.now(); let v = 0, dx = 0, dy = 0; const L = p.pts, z = L[L.length - 1]; for (const q of L) { const dt = z[0] - q[0]; if (now - q[0] < 170 && dt > 12) { const vy = (q[2] - z[2]) / dt; if (vy > v) { v = vy; dx = z[1] - q[1]; dy = q[2] - z[2] } } }
+    const vn = v * 1000 / innerHeight; if (vn > 0.55 && mt > 0.5) launch(vn, atan2(dx, max(1, dy)), 1 - p.y / innerHeight, clamp(p.low / 0.24, 0, 1)); else { if (p.mv > 30) say(() => [L.slow, L.slow2]); pull = pullX = 0 } } };
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+$('again').onclick = () => { canvas.focus(); audio(); toPick() };
+const keys = {};
+addEventListener('keydown', e => { if (e.code === 'Escape' && !$('sheet').hidden) return openSheet(false); if (/^(BUTTON|INPUT|SELECT)$/.test(e.target.tagName) || !$('sheet').hidden) return; if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault(); if (e.repeat) return; keys[e.code] = 1; if (e.code !== 'Space') return; audio();
+  if (mode === 'pick' && mt > 0.5) { const c = big.filter(s => s.mesh && s.r < 0.055 && s.r > 0.032 && s.flat < 0.32 && !s.gone); take(c[Math.floor(Math.random() * c.length)] || big[0]) } else if (mode === 'aim' && mt > 0.5) charge = 0; else if (mode === 'done') toPick() });
+addEventListener('keyup', e => { keys[e.code] = 0; if (e.code === 'Space' && charge >= 0) { if (mode === 'aim') launch(0.8 + charge * 7, 0, 0.4, charge); charge = -1; pull = 0 } });
+
+/* ───────── 매 프레임 ───────── */
+const hp = V3(), hr = new THREE.Euler(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), tmp = V3(), UP = V3(0, 1, 0);
+function tick(dt) {
+  T.value += dt; mt += dt; if (rainFx.visible) drizzle(dt); if (mode === 'arrive' && mt > 3) toPick(); const aspect = innerWidth / innerHeight; narrow = clamp(aspect / 1.1, 0.42, 1);
+  // 시점
+  let tp, ty = 0, tpi, tf, sp = 4;
+  if (mode === 'pick') { tp = tmp.set(pan.x, 1.02 + ground(0, 2), 2.32 + pan.z); tpi = -0.93; tf = aspect < 0.8 ? 66 : 54; sp = 3.6 }
+  else { const crouch = mode === 'aim' ? clamp(pull / 0.24, 0, 1) * 0.28 : thr ? lerp(0.05, 0.3, clamp((0.92 - thr.h) / 0.5, 0, 1)) * exp(-mt * 0.9) : 0; tp = tmp.set(pan.x * 0.6, 1.56 - crouch + ground(0, 2), 2.15); tpi = -0.17; ty = -aimYaw; tf = aspect < 0.8 ? 70 : 56;
+    if (mode === 'aim') { aimYaw = clamp(aimYaw + ((keys.ArrowRight || 0) - (keys.ArrowLeft || 0)) * dt * 0.5, -0.4, 0.4) }
+    if (phys && (mode === 'fly' || mode === 'done')) { const dx = phys.x - tp.x, dz = phys.z - tp.z, d = hypot(dx, dz); const w = ss(0, 0.5, phys.t); ty = lerp(ty, atan2(-dx, -dz), w); tpi = lerp(tpi, atan2(max(0, phys.y) * 0.3 - tp.y, d) + 0.035 * ss(4, 20, d), w); tf = lerp(tf, clamp(2 * atan2(aspect < 0.8 ? 4.2 : 3.0, d) * 57.3, aspect < 0.8 ? 21 : 16, tf), ss(3, 14, d)); sp = 5 } }
+  const k = 1 - exp(-dt * sp); cur.p.lerp(tp, k); cur.yaw = lerp(cur.yaw, ty, k); cur.pitch = lerp(cur.pitch, tpi, k); cur.fov = lerp(cur.fov, tf, 1 - exp(-dt * (sp > 4.5 ? 2.2 : sp)));
+  const br = T.value; cam.position.copy(cur.p); cam.position.y += 0.006 * sin(br * 1.5); cam.rotation.set(cur.pitch + 0.0022 * sin(br * 0.9), cur.yaw + 0.0025 * sin(br * 0.63), 0.0015 * sin(br * 0.7), 'YXZ'); cam.fov = cur.fov; cam.aspect = aspect; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  // 손
+  if (charge >= 0) { charge = min(1, charge + dt / 1.1); pull = charge * 0.26 }
+  wind = lerp(wind, clamp(pull / 0.26, 0, 1.2), 1 - exp(-dt * 16)); const w = wind, nx = narrow;
+  hp.set(0.125 * nx + 0.24 * w * nx, -0.155 - 0.10 * w, -0.40 + 0.13 * w); hr.set(0.34 - 0.1 * w, 0.28 - 1.05 * w, -0.16 - 0.32 * w, 'YXZ');
+  if (mode === 'aim') { hp.x += pullX * 0.10; const r = 1 - ss(0.15, 0.75, mt); hp.y -= r * 0.32; hp.z += r * 0.04; hp.y += 0.004 * sin(br * 1.5 + 1) }
+  hand.visible = mode === 'aim' || (mode === 'fly' && mt < 0.75);
+  if (mode === 'fly' && thr) { const u = mt / 0.15, a = clamp(u, 0, 1), f = ss(0.15, 0.6, mt), e = a * a * (3 - 2 * a); // 옆으로 휘두르기
+    hp.set(lerp(hp.x, -0.10 * nx, e) + 0.05 * sin(e * PI) * nx, lerp(hp.y, -0.13, e) - 0.05 * sin(e * PI) - f * 0.45, lerp(hp.z, -0.52, e) - 0.05 * sin(e * PI)); hr.set(0.28, lerp(hr.y, 1.15, e), lerp(hr.z, -0.10, e) + f * 0.5, 'YXZ');
+    if (!thr.out && u >= 0.72) { place(1); release() } }
+  hand.position.copy(hp); hand.rotation.copy(hr); hand.updateMatrixWorld(true);
+  function place(u) { const o = clamp(4.05 - held.a * 100, -1.6, 1.6) / 100; stone.position.set(o, 0.0045 - max(0, held.t - 0.012) * 0.15, -o * 0.35 - 0.004); hand.localToWorld(stone.position); hand.getWorldQuaternion(Q); if (u < 1) { stone.position.lerpVectors(stFrom.p, stone.position, u); Q.slerpQuaternions(stFrom.q, Q, u) } stone.quaternion.copy(Q); stone.updateMatrixWorld() }
+  if (held && (mode === 'aim' || (mode === 'fly' && !thr.out))) place(ss(0, 0.62, mt));
+  // 돌의 비행
+  if (phys && mode === 'fly' && thr.out) {
+    if (!phys.sunk) { phys.tt += dt; while (phys.t < phys.tt && !phys.sunk) simStep(phys, onPhys); if (phys.sunk) phys.d = Math.round(simDist(phys) * 10) / 10 }
+    else { phys.vx *= exp(-dt * 5); phys.vz *= exp(-dt * 5); phys.x += phys.vx * dt; phys.z += phys.vz * dt; phys.y = max(ground(phys.x, phys.z), phys.y - 0.32 * dt); thr.end += dt; phys.beta += dt * 0.5; if (thr.end > 1.7) finish() }
+    phys.rot += phys.spin * dt * (phys.sunk ? 0.1 : 1); const h = atan2(phys.vx, -phys.vz); Q.setFromAxisAngle(UP, -h); Q2.setFromAxisAngle(V3(1, 0, 0), min(phys.beta, 0.7)); Q.multiply(Q2); Q2.setFromAxisAngle(UP, phys.rot); stone.quaternion.copy(Q).multiply(Q2); const e = exp(-phys.t * 7); stone.position.set(phys.x, phys.y, phys.z);
+    mirror.visible = !thr.cross && !phys.sunk && phys.z < shore(phys.x) - 0.6; mirror.position.set(phys.x, 2 * swellH(phys.x, phys.z) - phys.y, phys.z); mirror.quaternion.copy(stone.quaternion) }
+  if (mode === 'done') mirror.visible = false;
+}
+let pr = min(devicePixelRatio || 1, 2), W0 = 0, H0 = 0, acc = 0, fr = 0;
+function size() { if (W0 === innerWidth && H0 === innerHeight) return; W0 = innerWidth; H0 = innerHeight; if (!W0 || !H0) return; renderer.setPixelRatio(pr); renderer.setSize(W0, H0, false); dropMat.uniforms.px.value = H0 * pr * 0.5 }
+const draw = () => { size(); renderer.render(scene, cam) };
+renderer.shadowMap.autoUpdate = false;
+const game = window.game = { tick, draw, take, launch, travel, setPlace, toPick, big, auto: true, get s() { return { mode, phys, thr, mt, board, pending, myName } }, cam, hand, renderer, scene, waterMat, sun, groundMat };
+let last = 0; function loop(t) { requestAnimationFrame(loop); if (!game.auto || !innerWidth) return; const raw = (t - last) / 1000; last = t; tick(min(raw, 0.05)); draw();
+  if (raw < 0.2) { acc += raw; if (++fr === 50) { if (acc / fr > 0.027 && pr > 0.8) { pr = max(0.8, pr * 0.8); W0 = 0 } acc = fr = 0 } } }
+function setPlace(id) {
+  if (held && mode === 'aim') showInst(held, true); held = null; stone.visible = mirror.visible = false; phys = thr = null; hover = null;
+  place = id; P0 = PLACES[id]; const p = P0; sunDir.set(sin(p.az) * cos(p.el), sin(p.el), -cos(p.az) * cos(p.el));
+  if (U.pano.value) U.pano.value.rt.dispose(); U.pano.value = bakePano(); U.side.value.set(...p.side); U.far.value = SIM_PLACES[id].far; U.off.value = 1.66 / min(U.far.value, 640); U.swell.value = p.swell; U.rain.value = p.rain; U.amp.value = p.amp; U.body.value.set(...p.body); U.absorb.value.set(...p.absorb); U.haze.value.set(...p.haze); U.hz.value = p.hz; U.uWet.value = p.wet; U.uG.value.set(...p.ground); U.uMoss.value = p.moss;
+  ['a', 'b', 'c', 'd'].forEach((k, i) => envU[k].value.set(...p.env[i])); envRT?.dispose(); envRT = pmrem.fromScene(envScene, 0.03); scene.environment = envRT.texture;
+  renderer.toneMappingExposure = p.exp; sun.color.set(p.sun[0]); sun.intensity = p.sun[1]; sun.position.copy(sunDir).multiplyScalar(14).add(sun.target.position); hemi.color.set(p.hemi[0]); hemi.groundColor.set(p.hemi[1]); hemi.intensity = p.hemi[2];
+  const c = sun.shadow.camera; c.top = 7 * sin(p.el) + 0.3; c.bottom = -(4.5 * sin(p.el) + 0.3); c.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true;
+  for (const m of meshes) { m.userData.L.forEach((s, i) => { s.col.copy(p.stone(s.col0.clone(), s.rn)); m.setColorAt(i, s.col) }); m.instanceColor.needsUpdate = true }
+  if (!flora[id]) { flora[id] = makeFlora[id](); scene.add(flora[id]) } for (const k in flora) flora[k].visible = k === id;
+  rainFx.visible = !!p.rain; dt0.fill(-99); dg.attributes.ts.needsUpdate = true; imp.forEach(v => v.z = -99); pan.set(0, 0, 0);
+  try { localStorage.setItem('mulsu_place', id) } catch { } for (const b of $('places').children) b.setAttribute('aria-pressed', b.dataset.p === id);
+  loadBest(); renderRank(); loadBoard(); ambience(); $('n').className = ''; setMode('arrive'); aimYaw = pull = pullX = 0; cur.p.set(0, 1.62 + ground(0, 2), 2.15); cur.yaw = 0; cur.pitch = -0.1; cur.fov = 58; say(() => L[place]); tick(0.001);
+}
+let going = false; function travel(id) { if (going || id === place) return; going = true; canvas.focus(); audio(); $('lt').textContent = L.going(pname(id)); $('load').hidden = false; $('load').offsetWidth; $('load').style.cssText = 'opacity:1;transition:opacity .35s'; game.auto = false;
+  setTimeout(() => { setPlace(id); draw(); game.auto = true; $('load').style.cssText = 'opacity:0;pointer-events:none'; setTimeout(() => { $('load').hidden = true; going = false }, 1450) }, 420) }
+for (const id in PLACES) { const b = Object.assign(document.createElement('button'), { textContent: pname(id), id: 'p-' + id }); b.dataset.p = id; b.onclick = () => travel(id); $('places').append(b) }
+let start = 'river'; try { const v = localStorage.getItem('mulsu_place'); if (PLACES[v]) start = v } catch { }
+setPlace(start); draw(); $('load').style.opacity = 0; $('load').style.pointerEvents = 'none'; setTimeout(() => $('load').hidden = true, 1500); requestAnimationFrame(loop);
+</script></body></html>
