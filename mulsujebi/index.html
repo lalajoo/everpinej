@@ -657,7 +657,7 @@ const up = e => { if (!ptr || e.pointerId !== ptr.id) return; const p = ptr; ptr
   if (mode === 'pick' && p.mv < 10 && mt > 0.5) { const s = pickAt(p.x, p.y); if (s) take(s) }
   else if (mode === 'arrive' && p.mv < 10 && mt > 0.3) toPick();
   else if (mode === 'done' && p.mv < 10 && mt > 0.4) toPick();
-  else if (mode === 'aim') { const now = performance.now(); let v = 0, dx = 0, dy = 0; const L = p.pts, z = L[L.length - 1]; for (const q of L) { const dt = z[0] - q[0]; if (now - q[0] < 170 && dt > 12) { const vy = (q[2] - z[2]) / dt; if (vy > v) { v = vy; dx = z[1] - q[1]; dy = q[2] - z[2] } } }
+  else if (mode === 'aim') { const now = performance.now(); let v = 0, dx = 0, dy = 0; const pts = p.pts, z = pts[pts.length - 1]; for (const q of pts) { const dt = max(16, z[0] - q[0]); if (now - q[0] < 170 && q !== z) { const vy = (q[2] - z[2]) / dt; if (vy > v) { v = vy; dx = z[1] - q[1]; dy = q[2] - z[2] } } }
     const vn = v * 1000 / innerHeight; if (vn > 0.55 && mt > 0.5) launch(vn, atan2(dx, max(1, dy)), 1 - p.y / innerHeight, clamp(p.low / 0.24, 0, 1)); else { if (p.mv > 30) say(() => [L.slow, L.slow2]); pull = pullX = 0 } } };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 $('again').onclick = () => { canvas.focus(); audio(); toPick() };
