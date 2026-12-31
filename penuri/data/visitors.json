@@ -4,8 +4,8 @@
   "metric": "totalUsers",
   "timeZone": "Asia/Seoul",
   "startDate": "2026-11-04",
-  "date": "2026-12-31",
-  "updatedAt": "2026-12-31T06:59:12.142Z",
+  "date": "2027-01-01",
+  "updatedAt": "2026-12-31T15:33:36.948Z",
   "totalUsers": 533,
-  "todayUsers": 1
+  "todayUsers": 0
 }
